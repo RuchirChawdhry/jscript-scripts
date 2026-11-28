@@ -141,6 +141,35 @@ try {
     check(report, "empty text file", 0, fso.GetFile(textPath).Size);
     check(report, "missing text file path rejected", 1, runScript("newTextFile.js", []).code);
 
+    var wscPath = fso.BuildPath(dir, "test component.wsc");
+    var wscSource = fso.BuildPath(dir, "component.js");
+    var wscCode = fso.CreateTextFile(wscSource);
+    wscCode.Write("function Add(a,b) { return Number(a)+Number(b); }\r\n" +
+        "function Less(a,b) { return Number(a)<Number(b); }\r\n" +
+        "function Version() { return '1.0'; }\r\n");
+    wscCode.Close();
+    var clsid = "{7BC54801-B89A-476E-9311-C5FBAE910E2D}";
+    var wscArgs = [wscPath, "JScriptScripts.Test", "Math & utilities", "1.0", clsid,
+        wscSource, "Add(a,b)", "Less(a,b)", "Version()"];
+    invoke("newScriptComponent.js", wscArgs);
+    var wscDoc = loadXml(wscPath);
+    check(report, "WSC ProgID", "JScriptScripts.Test", wscDoc.selectSingleNode("/component/registration").getAttribute("progid"));
+    check(report, "WSC description XML escaping", "Math & utilities", wscDoc.selectSingleNode("/component/registration").getAttribute("description"));
+    check(report, "WSC CLSID", clsid, wscDoc.selectSingleNode("/component/registration").getAttribute("classid"));
+    check(report, "WSC public method count", 3, xmlSelect(wscDoc, "/component/public/method").length);
+    check(report, "WSC parameter order", "b", wscDoc.selectSingleNode("/component/public/method[@name='Add']/parameter[2]").getAttribute("name"));
+    check(report, "WSC zero parameters", 0, xmlSelect(wscDoc, "/component/public/method[@name='Version']/parameter").length);
+    var wscObject = GetObject("script:" + wscPath);
+    check(report, "WSC real COM Add", 5, wscObject.Add(2,3));
+    check(report, "WSC real COM Less", true, wscObject.Less(2,3));
+    check(report, "WSC real COM Version", "1.0", wscObject.Version());
+    wscObject = null;
+    check(report, "WSC overwrite rejected", 1, runScript("newScriptComponent.js", wscArgs).code);
+    var invalidWsc = fso.BuildPath(dir, "invalid.wsc");
+    check(report, "invalid WSC signature rejected", 1, runScript("newScriptComponent.js",
+        [invalidWsc, "JScriptScripts.Test", "Test", "1.0", "-", wscSource, "Bad(a,a)"]).code);
+    check(report, "invalid WSC not created", false, fso.FileExists(invalidWsc));
+
     var link = fso.BuildPath(dir, "example.lnk");
     var target = shell.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\cmd.exe";
     invoke("newShortcut.js", [link, target, "/c exit 0"]);
