@@ -1,4 +1,11 @@
-// Open Explorer, read its HWND and verify the standalone script reports it.
+/**
+ * @file Opens Explorer and verifies that getHwnd.js returns its HWND.
+ * Reports expected and actual values as XML.
+ * @example cscript //nologo tests\getHwnd.test.wsf
+ * @requires helpers/xml.js
+ * @requires tests/report.js
+ */
+
 var report = newReport("getHwnd");
 var shell = new ActiveXObject("Shell.Application");
 var fso = new ActiveXObject("Scripting.FileSystemObject");

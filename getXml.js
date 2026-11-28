@@ -1,4 +1,10 @@
-// Usage: cscript //nologo getXml.js file.xml [xpath]
+/**
+ * @file Reads XML and optionally prints nodes selected by an XPath expression.
+ * Exit code 1 indicates that the document could not be loaded.
+ * @example cscript //nologo getXml.js report.xml "/report/item"
+ * @requires MSXML2.DOMDocument.3.0
+ */
+
 var doc = new ActiveXObject("MSXML2.DOMDocument.3.0");
 doc.async = false;
 doc.validateOnParse = false;

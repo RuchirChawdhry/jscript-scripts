@@ -1,10 +1,29 @@
-// Shared XML test results. Every check records its expected and actual values.
+/**
+ * @file Shared XML assertions, test reports and subprocess execution.
+ * @requires helpers/xml.js
+ * @requires WScript.Shell
+ */
+
+/**
+ * Creates an XML test suite report.
+ * @param {string} name Suite name.
+ * @returns {Object} MSXML report document.
+ */
 function newReport(name) {
     var doc = newXml("tests");
     doc.documentElement.setAttribute("suite", name);
     return doc;
 }
 
+/**
+ * Records an assertion with expected and actual values.
+ * @param {Object} report MSXML report document.
+ * @param {string} name Assertion name.
+ * @param {*} expected Expected value.
+ * @param {*} actual Observed value.
+ * @param {boolean} [passed] Explicit result; defaults to string equality.
+ * @returns {boolean} Whether the assertion passed.
+ */
 function check(report, name, expected, actual, passed) {
     var root = report.documentElement;
     var ok = typeof passed === "undefined" ? String(expected) === String(actual) : passed;
@@ -14,6 +33,11 @@ function check(report, name, expected, actual, passed) {
     return ok;
 }
 
+/**
+ * Prints the report with totals and exits with code 1 if any assertion failed.
+ * @param {Object} report MSXML report document.
+ * @returns {void}
+ */
 function finishReport(report) {
     var root = report.documentElement;
     var total = xmlSelect(root, "test").length;
@@ -24,6 +48,12 @@ function finishReport(report) {
     WScript.Quit(failures ? 1 : 0);
 }
 
+/**
+ * Runs a standalone JScript using the current console script host.
+ * @param {string} name Script path.
+ * @param {Array.<string>} args Command-line arguments without embedded quotes.
+ * @returns {{output: string, errors: string, code: number}} Captured stdout, stderr and process exit code.
+ */
 function runScript(name, args) {
     var shell = new ActiveXObject("WScript.Shell");
     var command = '"' + WScript.FullName + '" //nologo //E:JScript "' + name + '"';

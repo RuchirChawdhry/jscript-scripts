@@ -1,4 +1,10 @@
-// Usage: cscript //nologo newShortcut.js link.lnk target.exe [arguments]
+/**
+ * @file Creates a Windows shortcut with a target and optional arguments.
+ * @example cscript //nologo newShortcut.js example.lnk "C:\Windows\notepad.exe"
+ * @requires WScript.Shell
+ * @requires Scripting.FileSystemObject
+ */
+
 var shell = new ActiveXObject("WScript.Shell");
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var shortcut = shell.CreateShortcut(fso.GetAbsolutePathName(WScript.Arguments.Item(0)));

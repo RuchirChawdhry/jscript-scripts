@@ -1,3 +1,10 @@
+/**
+ * @file Tests XML comments, escaping, XPath, parsing and file round trips.
+ * @example cscript //nologo tests\xml.test.wsf
+ * @requires helpers/xml.js
+ * @requires tests/report.js
+ */
+
 var report = newReport("xml");
 var doc = newXml("report");
 var root = doc.documentElement;

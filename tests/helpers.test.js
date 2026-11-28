@@ -1,4 +1,11 @@
-// Exercise each standalone script and emit its assertions as XML.
+/**
+ * @file Integration tests for standalone JScript utilities.
+ * Creates temporary filesystem, registry and environment fixtures.
+ * @example cscript //nologo tests\helpers.test.wsf
+ * @requires helpers/xml.js
+ * @requires tests/report.js
+ */
+
 var report = newReport("helpers");
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var shell = new ActiveXObject("WScript.Shell");
@@ -7,6 +14,13 @@ fso.CreateFolder(dir);
 var reg = "HKCU\\Software\\JScriptScriptsTest\\";
 var process = shell.Environment("PROCESS");
 
+/**
+ * Runs a script and records its exit-code assertion.
+ * @param {string} name Script path.
+ * @param {Array.<string>} args Command-line arguments.
+ * @returns {string} Standard output with trailing whitespace removed.
+ * @throws {Error} If the subprocess exits unsuccessfully.
+ */
 function invoke(name, args) {
     var result = runScript(name, args);
     if (!check(report, name + " exit code", 0, result.code)) {
