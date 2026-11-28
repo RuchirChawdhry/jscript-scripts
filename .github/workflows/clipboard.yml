@@ -1,0 +1,20 @@
+name: JScript MSHTML clipboard tests
+on:
+  push:
+    paths:
+      - 'clipboard.js'
+      - 'tests/clipboard.test.js'
+      - 'tests/clipboard.test.wsf'
+      - 'tests/report.js'
+      - 'helpers/xml.js'
+      - '.github/workflows/clipboard.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify real MSHTML clipboard access
+        shell: cmd
+        run: cscript //nologo tests\clipboard.test.wsf
