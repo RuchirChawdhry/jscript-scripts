@@ -37,6 +37,66 @@ static int receive(const char *path, unsigned long count, unsigned long timeout,
     CloseHandle(slot);
     return result;
 }
+
+/* Experimental receiver: records datagram boundaries, not stream boundaries.
+ * A separate native sender submits the reserved end marker after each probe.
+ * The receive buffer is intentionally independent of the declared slot limit.
+ */
+#define CAPTURE_BUFFER (4UL * 1024UL * 1024UL)
+#define SAMPLE_COUNT 12
+#define SAMPLE_BYTES 128
+static int capture(const char *path, DWORD max_size, DWORD timeout) {
+    static const unsigned char marker[] = {0xf0,0x0d,0x52,0x65,0x74,0x72,0x6f,0x45,0x6e,0x64,0xa5,0x5a};
+    struct sample { DWORD size; unsigned char bytes[SAMPLE_BYTES]; } samples[SAMPLE_COUNT];
+    HANDLE slot;
+    unsigned char *bytes;
+    DWORD n, i, j, count = 0, total = 0, minimum = 0, maximum = 0;
+    int all_a = 1, ended = 0, result = 0;
+    slot = CreateMailslotA(path, max_size, timeout, NULL);
+    if (slot == INVALID_HANDLE_VALUE) return fail("CreateMailslot");
+    bytes = (unsigned char *)malloc(CAPTURE_BUFFER);
+    if (!bytes) { CloseHandle(slot); return 1; }
+    puts("READY");
+    fflush(stdout);
+    for (;;) {
+        if (!ReadFile(slot, bytes, CAPTURE_BUFFER, &n, NULL)) {
+            result = fail("ReadFile");
+            break;
+        }
+        if (n == sizeof(marker) && memcmp(bytes, marker, sizeof(marker)) == 0) {
+            ended = 1;
+            break;
+        }
+        if (count < SAMPLE_COUNT) {
+            samples[count].size = n;
+            memcpy(samples[count].bytes, bytes, n < SAMPLE_BYTES ? n : SAMPLE_BYTES);
+        }
+        if (count == 0 || n < minimum) minimum = n;
+        if (n > maximum) maximum = n;
+        for (i = 0; i < n; ++i) if (bytes[i] != 'A') all_a = 0;
+        ++count;
+        total += n;
+        if (count >= 100000 || total > 16UL * CAPTURE_BUFFER) {
+            fprintf(stderr, "Capture safety limit exceeded\n");
+            result = 1;
+            break;
+        }
+    }
+    printf("CAPTURE %lu %lu %lu %lu %d %d\n",
+           (unsigned long)count, (unsigned long)total, (unsigned long)minimum,
+           (unsigned long)maximum, all_a, ended);
+    for (i = 0; i < count && i < SAMPLE_COUNT; ++i) {
+        n = samples[i].size;
+        printf("SAMPLE %lu ", (unsigned long)n);
+        for (j = 0; j < n && j < SAMPLE_BYTES; ++j)
+            printf("%02x", (unsigned int)samples[i].bytes[j]);
+        putchar('\n');
+    }
+    free(bytes);
+    CloseHandle(slot);
+    return result;
+}
+
 static int nibble(char c) {
     if (c >= '0' && c <= '9') return c - '0';
     if (c >= 'a' && c <= 'f') return c - 'a' + 10;
@@ -81,6 +141,12 @@ int main(int argc, char **argv) {
         timeout = strtoul(argv[4], NULL, 10);
         if (count < 1 || count > 100 || timeout < 1 || timeout > 60000) return 1;
         return receive(path, count, timeout, !strcmp(argv[1], "hold"));
+    }
+    if (argc == 5 && !strcmp(argv[1], "capture")) {
+        count = strtoul(argv[3], NULL, 10);
+        timeout = strtoul(argv[4], NULL, 10);
+        if (count > CAPTURE_BUFFER || timeout < 1 || timeout > 60000) return 1;
+        return capture(path, (DWORD)count, (DWORD)timeout);
     }
     if (argc == 4 && !strcmp(argv[1], "send")) return send_bytes(path, argv[3]);
     fprintf(stderr, "Usage: mailslot receive <name> <count> <timeoutMs> | send <name> <hex>\n");

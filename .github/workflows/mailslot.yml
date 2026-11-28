@@ -7,6 +7,7 @@ on:
       - 'native/**'
       - 'tests/*Mailslot*'
       - 'tests/mailslotAccess*'
+      - 'tests/mailslotWire*'
       - 'src/helpers/mailslot.js'
       - 'src/helpers/xml.js'
       - 'tests/report.js'
@@ -32,3 +33,6 @@ jobs:
         if: always()
         shell: cmd
         run: cscript //nologo tests\mailslotAccess.test.wsf
+      - name: Measure mailslot datagrams, encoding, sizes and redirection
+        shell: cmd
+        run: cscript //nologo tests\mailslotWire.test.wsf
