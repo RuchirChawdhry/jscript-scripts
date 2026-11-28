@@ -13,6 +13,12 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getSpecialFolder.js` | `Desktop` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
+| `getFileVersion.js` | `C:\Windows\System32\kernel32.dll` |
+| `getContextMenu.js` | `C:\Windows` |
+| `invokeContextMenu.js` | `C:\Windows 0` |
+| `getControlPanelItems.js` | none |
+| `invokeShellVerb.js` | `C:\Windows open` |
+| `getPeHeader.js` | `C:\Windows\System32\kernel32.dll` |
 | `writeMailslot.js` (experimental) | `retro "Hello"` |
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
@@ -85,6 +91,16 @@ xmlArray(doc, doc.documentElement, "items", [
 ]);
 WScript.Echo(doc.xml);
 ```
+
+## Shell and executable inspection
+
+`getFileVersion.js` returns the native file version resource.
+`getContextMenu.js` enumerates automation-visible verbs with their original zero-based index, raw localized name and display label. It is not a capture of the full graphical context menu. Use the current enumeration to select an index for `invokeContextMenu.js`; indices are not stable across items or machines.
+`invokeShellVerb.js` dispatches a canonical verb (for example, `open`) with optional command-line arguments. Invocation reports indicate dispatch, not completion.
+`getControlPanelItems.js` enumerates the Control Panel Shell namespace.
+`getPeHeader.js` reads PE32 and PE32+ headers, data directories and section metadata through ADODB.Stream. Addresses up to 32 bits use decimal text; imageBase and flags use exact hexadecimal strings. A malformed or unsupported PE image exits nonzero.
+
+All six scripts emit structured XML through the shared helper.
 
 ## Mailslot experiment
 
