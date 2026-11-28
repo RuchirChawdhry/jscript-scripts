@@ -29,3 +29,13 @@ function mailslotText(hex) {
     for (var i = 0; i < hex.length; i += 2) text += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
     return /^[\x09\x0a\x0d\x20-\x7e]*$/.test(text) ? text : null;
 }
+
+/** Writes ASCII text to an existing local slot; returns the submitted byte count. */
+function sendMailslot(name, text) {
+    var path = mailslotPath(name);
+    var hex = mailslotHex(text);
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var stream = fso.OpenTextFile(path, 8, false, 0);
+    try { stream.Write(text); } finally { stream.Close(); }
+    return hex.length / 2;
+}

@@ -28,10 +28,7 @@ try {
     var path = mailslotPath(name);
     var message = args.Item(1) === "--stdin" ? WScript.StdIn.ReadAll() : args.Item(1);
     var hex = mailslotHex(message);
-    // FSO append mode is the mode proven to work.
-    var stream = fso.OpenTextFile(path, 8, false, 0);
-    stream.Write(message);
-    stream.Close();
+    sendMailslot(name, message);
     var doc = newXml("mailslotWrite");
     xmlValue(doc, doc.documentElement, "name", name);
     xmlValue(doc, doc.documentElement, "bytes", hex.length / 2);

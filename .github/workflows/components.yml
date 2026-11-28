@@ -1,0 +1,26 @@
+name: WSC COM component tests
+on:
+  push:
+    paths:
+      - 'components/**'
+      - 'helpers/**'
+      - 'buildComponents.js'
+      - 'tests/components*'
+      - 'tests/report.js'
+      - '.github/workflows/components.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify generated WSC files
+        shell: cmd
+        run: cscript //nologo buildComponents.js --check
+      - name: JScript COM client
+        shell: cmd
+        run: cscript //nologo tests\components.test.wsf
+      - name: VBScript COM client
+        shell: cmd
+        run: cscript //nologo tests\components.vbs

@@ -67,6 +67,10 @@ WScript.Echo(math.Add(2, 3));
 
 Alternatively, register from the final permanent path using a compatible `regsvr32 Math.wsc`, instantiate using `new ActiveXObject("Retro.Math")`, and unregister using `regsvr32 /u Math.wsc`. Registration may need administrator rights; use trusted source only. WSC requires scrobj.dll, and the component does not have the WScript global. The generator also requires MSXML 3.0. CI attempts actual registration-free COM activation.
 
+## Reusable COM components
+
+See [components/README.md](components/README.md) for six standalone Windows Script Components (Retro.Xml, Retro.FileSystem, Retro.Registry, Retro.Shell, Retro.Binary, Retro.Network), their properties and methods, registration-free use, and regeneration. Core XML, filesystem, Shell, binary and mailslot code is shared with CLI utilities. Run `cscript //nologo buildComponents.js --check` to verify generated files.
+
 ## Reusable XML helper
 
 Include `helpers/xml.js` in a Windows Script File (WSF) to share the functions without installing modules.
