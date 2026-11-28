@@ -33,6 +33,29 @@ try {
     probe("activex", prefix + "-activex");
     probe("getobject", prefix + "-getobject");
     probe("fsoCreate", prefix + "-create");
+    var writeModes = ["fsoWrite", "fsoAppend"];
+    for (i = 0; i < writeModes.length; i++) {
+        var writeSlot = prefix + "-write-" + i;
+        var writePeer = shell.Exec(peerCommand + "receive " + writeSlot + " 1 10000");
+        if (!check(report, "native receiver ready " + writeModes[i], "READY", writePeer.StdOut.ReadLine()))
+            throw new Error(writePeer.StdErr.ReadAll());
+        var writeResult = probe(writeModes[i], writeSlot);
+        var wire = writePeer.StdOut.ReadAll();
+        var wireErrors = writePeer.StdErr.ReadAll();
+        while (writePeer.Status === 0) WScript.Sleep(10);
+        var delivered = writePeer.ExitCode === 0 &&
+            wire.replace(/\r?\n$/, "") === "DATA 48656c6c6f2066726f6d204a536372697074";
+        xmlObject(report, experiments, "item", {
+            method: writeModes[i] + ":nativeDelivery",
+            output: wire, stderr: wireErrors, exitCode: writePeer.ExitCode,
+            delivered: delivered
+        });
+        // Append mode is the established production path; write mode is exploratory.
+        check(report, "native result accounted for " + writeModes[i], true,
+            delivered || (writePeer.ExitCode === 2 && wire === ""));
+        if (writeModes[i] === "fsoAppend")
+            check(report, "append delivered exact bytes", true, delivered && writeResult.code === 0);
+    }
     var modes = ["fsoRead", "adoRead"];
     for (i = 0; i < modes.length; i++) {
         var slot = prefix + "-" + i;

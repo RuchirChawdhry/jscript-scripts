@@ -27,6 +27,18 @@ try {
             stage = "CreateMailslotA";
             WScript.Echo("HANDLE=" + obj.CreateMailslotA(path, 4096, 1000, 0));
             break;
+        case "fsoWrite":
+        case "fsoAppend":
+            obj = new ActiveXObject("Scripting.FileSystemObject");
+            var openMode = mode === "fsoWrite" ? 2 : 8;
+            stage = "OpenTextFile(" + openMode + ",false,0)";
+            stream = obj.OpenTextFile(path, openMode, false, 0);
+            stage = "Write";
+            stream.Write("Hello from JScript");
+            stage = "Close";
+            stream.Close();
+            WScript.Echo("WRITTEN");
+            break;
         case "fsoRead":
             obj = new ActiveXObject("Scripting.FileSystemObject");
             stage = "OpenTextFile(1,false,0)";
