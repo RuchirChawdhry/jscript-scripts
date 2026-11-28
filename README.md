@@ -32,6 +32,8 @@ Script filenames use lower camel case and the original WSH `.js` extension. Sour
 
 `getSpecialFolders.js` lists all 16 documented WScript.Shell special folder names in `/specialFolders/items/item`. Each record has `name` and `available`; `path` is included when the API returns a nonempty path. Availability means the API resolved a path, not that the directory exists on disk. This is the WSH collection, not the full Shell namespace or modern Known Folder catalog.
 
+`getFileInfo.js` returns comprehensive FSO file metadata in a single `<file>` element. Existing attributes (`name`, `path`, `size`, `type`, `attributes`, `modified`) are preserved. New attributes: `shortName`, `shortPath`, `created`, `accessed`, `drive`, `parentFolder`, `baseName`, `extension`, `attributeNames` (comma-separated decoded FSO flags), and `unknownAttributeBits` (numeric mask of unrecognized bits). Dates retain the original system-formatted representation. Short names, file type descriptions and timestamp precision depend on the host and filesystem.
+
 ## HTML Help topics
 
 ```cmd

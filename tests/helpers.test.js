@@ -63,7 +63,36 @@ try {
 
     var info = parseXml(invoke("getFileInfo.js", [file])).documentElement;
     check(report, "file name", "example.xml", info.getAttribute("name"));
-    check(report, "file size", fso.GetFile(file).Size, info.getAttribute("size"));
+    var nativeFile = fso.GetFile(file);
+    check(report, "file size", nativeFile.Size, info.getAttribute("size"));
+    check(report, "file path", nativeFile.Path, info.getAttribute("path"));
+    check(report, "file type", nativeFile.Type, info.getAttribute("type"));
+    check(report, "file attributes", nativeFile.Attributes, info.getAttribute("attributes"));
+    check(report, "file short name", nativeFile.ShortName, info.getAttribute("shortName"));
+    check(report, "file short path", nativeFile.ShortPath, info.getAttribute("shortPath"));
+    check(report, "file created", String(nativeFile.DateCreated), info.getAttribute("created"));
+    check(report, "file modified", String(nativeFile.DateLastModified), info.getAttribute("modified"));
+    check(report, "file accessed present", true, String(info.getAttribute("accessed")).length > 0 && info.getAttributeNode("accessed") !== null);
+    check(report, "file drive", nativeFile.Drive.Path, info.getAttribute("drive"));
+    check(report, "file parent folder", nativeFile.ParentFolder.Path, info.getAttribute("parentFolder"));
+    check(report, "file base name", "example", info.getAttribute("baseName"));
+    check(report, "file extension", "xml", info.getAttribute("extension"));
+
+    var noExtension = fso.BuildPath(dir, "README");
+    var attrFile = fso.GetFile(noExtension);
+    var originalAttributes = attrFile.Attributes;
+    attrFile.Attributes = originalAttributes | 2 | 32;
+    try {
+        var attrInfo = parseXml(invoke("getFileInfo.js", [noExtension])).documentElement;
+        check(report, "extensionless file info", "", attrInfo.getAttribute("extension"));
+        var decoded = "," + attrInfo.getAttribute("attributeNames") + ",";
+        check(report, "hidden attribute decoded", true, decoded.indexOf(",Hidden,") !== -1);
+        check(report, "archive attribute decoded", true, decoded.indexOf(",Archive,") !== -1);
+        check(report, "unknown attribute bits present", true, /^\d+$/.test(attrInfo.getAttribute("unknownAttributeBits")));
+    } finally {
+        attrFile.Attributes = originalAttributes;
+    }
+    check(report, "missing file info argument", 1, runScript("getFileInfo.js", []).code);
 
     process("JSCRIPT_TEST") = "present";
     output = invoke("getEnvironment.js", ["PROCESS"]);
