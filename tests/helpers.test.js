@@ -83,6 +83,22 @@ try {
     check(report, "available folders have paths", 0, xmlSelect(folders, "/specialFolders/items/item[available='true' and not(path)]").length);
     check(report, "unavailable folders omit paths", 0, xmlSelect(folders, "/specialFolders/items/item[available='false' and path]").length);
 
+    var helpDir = fso.CreateFolder(fso.BuildPath(dir, "help fixture"));
+    var helpSub = fso.CreateFolder(fso.BuildPath(helpDir.Path, "nested"));
+    var topicFile = fso.CreateTextFile(fso.BuildPath(helpDir.Path, "intro.htm"));
+    topicFile.Write("<html><head><title>Getting &amp; Started &#33;</title></head></html>");
+    topicFile.Close();
+    topicFile = fso.CreateTextFile(fso.BuildPath(helpSub.Path, "details.html"));
+    topicFile.Write("<html><body>Untitled topic</body></html>");
+    topicFile.Close();
+    topicFile = fso.CreateTextFile(fso.BuildPath(helpDir.Path, "style.css"));
+    topicFile.Close();
+    var topics = parseXml(invoke("getHelpTopics.js", [helpDir.Path]));
+    check(report, "help topic count", 2, xmlSelect(topics, "/helpTopics/items/item").length);
+    check(report, "help topic decoded title", "Getting & Started !", topics.selectSingleNode("/helpTopics/items/item[path='intro.htm']/title").text);
+    check(report, "nested untitled topic", 1, xmlSelect(topics, "/helpTopics/items/item[path='nested/details.html' and not(title)]").length);
+    check(report, "missing help file rejected", 1, runScript("getHelpTopics.js", [fso.BuildPath(dir, "missing.chm")]).code);
+
     var link = fso.BuildPath(dir, "example.lnk");
     var target = shell.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\cmd.exe";
     invoke("newShortcut.js", [link, target, "/c exit 0"]);

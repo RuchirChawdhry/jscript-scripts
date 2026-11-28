@@ -12,6 +12,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getEnvironment.js` | `PROCESS` |
 | `getSpecialFolder.js` | `Desktop` |
 | `getSpecialFolders.js` | none |
+| `getHelpTopics.js` | `manual.chm` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
 | `invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
@@ -29,6 +30,16 @@ Script filenames use lower camel case and the original WSH `.js` extension. Sour
 `getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path, plus extension and size in bytes for files). It loads `helpers/xml.js` relative to its own location and does not recurse.
 
 `getSpecialFolders.js` lists all 16 documented WScript.Shell special folder names in `/specialFolders/items/item`. Each record has `name` and `available`; `path` is included when the API returns a nonempty path. Availability means the API resolved a path, not that the directory exists on disk. This is the WSH collection, not the full Shell namespace or modern Known Folder catalog.
+
+## HTML Help topics
+
+```cmd
+cscript //nologo getHelpTopics.js C:\WINDOWS\HELP\NOTEPAD.CHM
+cscript //nologo getHelpTopics.js "C:\Extracted Help"
+cscript //nologo getHelpTopics.js manual.chm > topics.xml
+```
+
+The script uses the installed HTML Help viewer (hh.exe -decompile) to extract CHM files into a temporary directory, then recursively lists HTML and HTM files. It also accepts already extracted directories. Output contains relative paths and optional page titles, not the original contents tree or keyword index. Titles use the system ANSI code page with common entity decoding; other encodings and named entities may not be decoded correctly. Legacy HLP files are unsupported. Temporary extraction files are removed. CI covers directory enumeration and XML output; actual CHM extraction requires a compatible HTML Help runtime.
 
 ## Reusable XML helper
 
