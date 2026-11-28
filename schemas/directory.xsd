@@ -19,6 +19,7 @@
                       </xs:simpleType>
                     </xs:element>
                     <xs:element name="path" type="xs:string"/>
+                    <xs:element name="extension" type="xs:string" minOccurs="0"/>
                     <xs:element name="size" type="xs:nonNegativeInteger" minOccurs="0"/>
                   </xs:all>
                 </xs:complexType>

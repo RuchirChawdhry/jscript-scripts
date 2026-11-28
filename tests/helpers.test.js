@@ -39,17 +39,24 @@ try {
     check(report, "XPath output", "hello", parseXml(output).documentElement.text);
 
     var subdir = fso.CreateFolder(fso.BuildPath(dir, "A & B"));
+    var extensionless = fso.CreateTextFile(fso.BuildPath(dir, "README"));
+    extensionless.Close();
     var listing = parseXml(invoke("getChildItem.js", [dir]));
     check(report, "directory path", dir, listing.documentElement.getAttribute("path"));
-    check(report, "file count", 1, xmlSelect(listing, "/directory/items/item[type='file']").length);
+    check(report, "file count", 2, xmlSelect(listing, "/directory/items/item[type='file']").length);
     check(report, "folder count", 1, xmlSelect(listing, "/directory/items/item[type='directory']").length);
     var listedFile = listing.selectSingleNode("/directory/items/item[name='example.xml' and type='file']");
     check(report, "listed file path", file, listedFile.selectSingleNode("path").text);
     check(report, "listed file size", fso.GetFile(file).Size, listedFile.selectSingleNode("size").text);
+    check(report, "file extension", "xml", listedFile.selectSingleNode("extension").text);
+    var extensionlessFile = listing.selectSingleNode("/directory/items/item[name='README' and type='file']");
+    check(report, "extensionless file node", 1, xmlSelect(extensionlessFile, "extension").length);
+    check(report, "extensionless file value", "", extensionlessFile.selectSingleNode("extension").text);
     var listedFolder = listing.selectSingleNode("/directory/items/item[name='A & B' and type='directory']");
+    check(report, "directory has no extension node", 0, xmlSelect(listedFolder, "extension").length);
     check(report, "listed folder path and XML escaping", subdir.Path, listedFolder.selectSingleNode("path").text);
 
-    check(report, "directory item count", 2, xmlSelect(listing, "/directory/items/item").length);
+    check(report, "directory item count", 3, xmlSelect(listing, "/directory/items/item").length);
     var emptyListing = parseXml(invoke("getChildItem.js", [subdir.Path]));
     check(report, "empty collection container", 1, xmlSelect(emptyListing, "/directory/items").length);
     check(report, "empty item count", 0, xmlSelect(emptyListing, "/directory/items/item").length);

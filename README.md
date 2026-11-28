@@ -16,7 +16,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
-`getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path and optional file size in bytes). It loads `helpers/xml.js` relative to its own location and does not recurse.
+`getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path, plus extension and size in bytes for files). It loads `helpers/xml.js` relative to its own location and does not recurse.
 
 ## Reusable XML helper
 
@@ -66,11 +66,14 @@ Example (directory listing):
       <name>notepad.exe</name>
       <type>file</type>
       <path>C:\Windows\notepad.exe</path>
+      <extension>exe</extension>
       <size>53248</size>
     </item>
   </items>
 </directory>
 ```
+
+File extensions exclude the leading dot and preserve their original case. Files without an extension have an empty `extension` element; directories omit it.
 
 The directory contract is documented in [schemas/directory.xsd](schemas/directory.xsd). Modern consumers can select `/directory/items/item` without branching on element names. Existing unrelated command outputs are unchanged.
 

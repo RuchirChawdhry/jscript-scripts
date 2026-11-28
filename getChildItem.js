@@ -34,6 +34,7 @@ for (; !files.atEnd(); files.moveNext()) {
         name: file.Name,
         type: "file",
         path: file.Path,
+        extension: fso.GetExtensionName(file.Name),
         size: file.Size
     });
 }
