@@ -12,10 +12,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify JScript runtime
-        shell: cmd
-        run: cscript //nologo //E:JScript Get-HWND.js
-      - name: Verify a real Explorer HWND
+      - uses: actions/checkout@v7.0.1
+      - name: Open Explorer and verify Get-HWND.js output
         shell: cmd
         run: cscript //nologo //E:JScript tests\Get-HWND.test.js

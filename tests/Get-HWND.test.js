@@ -2,8 +2,9 @@
 var shell = new ActiveXObject("Shell.Application");
 var wsh = new ActiveXObject("WScript.Shell");
 var fso = new ActiveXObject("Scripting.FileSystemObject");
-var folder = fso.GetAbsolutePathName("hwnd-test-fixture");
+var folder = fso.BuildPath(fso.GetSpecialFolder(2), "hwnd-" + fso.GetTempName());
 fso.CreateFolder(folder);
+WScript.Echo("Opening Explorer: " + folder);
 shell.Explore(folder);
 
 var hwnd = null;
@@ -27,6 +28,8 @@ if (hwnd === null || !/^-?[1-9][0-9]*$/.test(hwnd)) {
     WScript.Quit(1);
 }
 
+WScript.Echo("Expected Explorer HWND: " + hwnd);
+WScript.Echo("Running Get-HWND.js:");
 var child = wsh.Exec('"' + WScript.FullName + '" //nologo //E:JScript Get-HWND.js');
 var output = child.StdOut.ReadAll();
 var errors = child.StdErr.ReadAll();
