@@ -114,6 +114,7 @@ All test suites use `helpers/xml.js` and `tests/report.js` to emit XML assertion
 cscript //nologo tests\getHwnd.test.wsf
 cscript //nologo tests\xml.test.wsf
 cscript //nologo tests\helpers.test.wsf
+cscript //nologo tests\shellPe.test.wsf
 ```
 
 The HWND suite opens Explorer, records its expected handle, lists the handles returned by `getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.
