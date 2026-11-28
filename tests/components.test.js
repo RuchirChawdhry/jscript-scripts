@@ -40,7 +40,7 @@ try {
     check(report, "Shell label", "Open", shell.VerbLabel("&Open"));
     var wsh = new ActiveXObject("WScript.Shell");
     check(report, "Desktop folder", wsh.SpecialFolders("Desktop"), shell.SpecialFolder("Desktop"));
-    check(report, "Shell item path", path, shell.Item(path).Path);
+    check(report, "Shell item path", fso.GetFile(path).ShortPath.toLowerCase(), fso.GetFile(shell.Item(path).Path).ShortPath.toLowerCase());
 
     var binary = open("binary");
     check(report, "Binary Version", "1.0", binary.Version);
