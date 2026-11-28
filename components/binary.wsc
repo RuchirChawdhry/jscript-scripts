@@ -194,6 +194,15 @@ function xmlDate(date) {
 }
 
 /** Shared binary and PE inspection; requires ADODB.Stream and xml.js. */
+// ADO returns VT_ARRAY|VT_UI1, which classic JScript VBArray cannot unwrap.
+function streamHex(stream, count) {
+    var doc = new ActiveXObject("MSXML2.DOMDocument.3.0");
+    var node = doc.createElement("bytes");
+    node.dataType = "bin.hex";
+    node.nodeTypedValue = stream.Read(count);
+    return String(node.text).replace(/\s/g, "").toLowerCase();
+}
+
 function peHeaderXml(path) {
     var fso = new ActiveXObject("Scripting.FileSystemObject");
     path = fso.GetAbsolutePathName(path);
@@ -213,7 +222,9 @@ function peHeaderXml(path) {
         if (offset < 0 || count < 1 || offset + count > length)
             throw new Error("Truncated PE header at offset " + offset);
         stream.Position = offset;
-        return new VBArray(stream.Read(count)).toArray();
+        var encoded = streamHex(stream, count), bytes = [];
+        for (var i = 0; i < encoded.length; i += 2) bytes.push(parseInt(encoded.substr(i, 2), 16));
+        return bytes;
     }
 
     /**
@@ -350,9 +361,7 @@ function readHex(path, offset, count) {
         if (offset + count > stream.Size) throw new Error("Binary range exceeds file size");
         if (count === 0) return "";
         stream.Position = offset;
-        var bytes = new VBArray(stream.Read(count)).toArray(), result = [];
-        for (var i = 0; i < bytes.length; i++) result.push(("0" + bytes[i].toString(16)).slice(-2));
-        return result.join("");
+        return streamHex(stream, count);
     } finally { stream.Close(); }
 }
 
