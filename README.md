@@ -13,6 +13,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getSpecialFolder.js` | `Desktop` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
+| `writeMailslot.js` (experimental) | `retro "Hello"` |
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
@@ -84,6 +85,10 @@ xmlArray(doc, doc.documentElement, "items", [
 ]);
 WScript.Echo(doc.xml);
 ```
+
+## Mailslot experiment
+
+`writeMailslot.js` attempts to write to an existing local mailslot using FSO. It does not create a receiver. The optional third argument selects FSO mode 8 (default) or 2. The dedicated test creates real mailslots, verifies each with a native positive control, then checks exact message delivery by JScript. The native receiver is only a test fixture. Run `cscript //nologo tests\\writeMailslot.test.wsf` on Windows.
 
 ## Tests
 

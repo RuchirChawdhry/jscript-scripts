@@ -1,0 +1,20 @@
+name: JScript mailslot experiment
+on:
+  push:
+    paths:
+      - 'writeMailslot.js'
+      - 'tests/*Mailslot*'
+      - 'tests/mailslotReceiver.ps1'
+      - 'helpers/xml.js'
+      - 'tests/report.js'
+      - '.github/workflows/mailslot.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Test local mailslot delivery
+        shell: cmd
+        run: cscript //nologo tests\writeMailslot.test.wsf
