@@ -9,7 +9,7 @@ var report = newReport("mailslot");
 var shell = new ActiveXObject("WScript.Shell");
 var suffix = String(new Date().getTime());
 var host = '"' + WScript.FullName + '" //nologo //E:JScript ';
-var native = 'native\\mailslot.exe ';
+var nativeCommand = 'native\\mailslot.exe ';
 /**
  * @param {Object} child WshScriptExec instance.
  * @returns {Object} Exact output, diagnostics and exit code.
@@ -50,7 +50,7 @@ function startJsReader(name, count, timeout) {
 }
 try {
     var slot = "js-writer-" + suffix;
-    var peer = shell.Exec(native + "receive " + slot + " 3 10000");
+    var peer = shell.Exec(nativeCommand + "receive " + slot + " 3 10000");
     if (!check(report, "native receiver ready", "READY", peer.StdOut.ReadLine())) throw new Error("Native receiver unavailable");
     var messages = ["Hello from JScript & XML", "second  ", "line 1\r\nline 2\tend"];
     for (var i = 0; i < messages.length; i++) {
@@ -65,7 +65,7 @@ try {
     var reader = startJsReader(slot, 2, 10000);
     var payloads = ["6e61746976652d636f6e74726f6c", "00017f80ff"];
     for (i = 0; i < payloads.length; i++) {
-        var nativeSend = collect(shell.Exec(native + "send " + slot + " " + payloads[i]));
+        var nativeSend = collect(shell.Exec(nativeCommand + "send " + slot + " " + payloads[i]));
         check(report, "native writer exit " + i, 0, nativeSend.code);
     }
     var result = collect(reader);
