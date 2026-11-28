@@ -16,7 +16,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
-`getChildItem.js` emits a `<directory>` XML document with `folder` and `file` elements (name, absolute path and file size in bytes). It loads `helpers/xml.js` relative to its own location and does not recurse.
+`getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path and optional file size in bytes). It loads `helpers/xml.js` relative to its own location and does not recurse.
 
 ## Reusable XML helper
 
@@ -38,7 +38,49 @@ Include `helpers/xml.js` in a Windows Script File (WSF) to share the functions w
 
 Run the WSF using `cscript //nologo example.wsf`.
 
-XML functions: `newXml`, `parseXml`, `loadXml`, `xmlElement`, `xmlComment`, `xmlSelect`, `xmlSave`. MSXML 3.0 supplies parsing, XPath, escaping and serialization.
+XML functions: `newXml`, `parseXml`, `loadXml`, `xmlElement`, `xmlComment`, `xmlSelect`, `xmlSave`, `xmlObject`, `xmlArray`, `xmlValue`, `xmlDate`. MSXML 3.0 supplies parsing, XPath, escaping and serialization.
+
+## Structured XML output
+
+New structured outputs use these conventions:
+
+- XML 1.0 declaration; DOM serialization handles escaping.
+- Records use camelCase child elements for data fields; attributes are reserved for metadata.
+- Collections always have a named container and uniform `item` children, even when empty or containing one item.
+- Booleans use true/false, numbers use decimal text, dates use UTC ISO 8601.
+- Omit optional properties from records. The generic serializer does not accept null, undefined, non-finite numbers, functions or cyclic objects.
+- Field types and collection cardinality are defined by the output schema, not guessed from XML text.
+
+Example (directory listing):
+
+```xml
+<?xml version="1.0"?>
+<directory path="C:\Windows">
+  <items>
+    <item>
+      <name>System</name>
+      <type>directory</type>
+      <path>C:\Windows\System</path>
+    </item>
+    <item>
+      <name>notepad.exe</name>
+      <type>file</type>
+      <path>C:\Windows\notepad.exe</path>
+      <size>53248</size>
+    </item>
+  </items>
+</directory>
+```
+
+The directory contract is documented in [schemas/directory.xsd](schemas/directory.xsd). Modern consumers can select `/directory/items/item` without branching on element names. Existing unrelated command outputs are unchanged.
+
+```javascript
+var doc = newXml("result");
+xmlArray(doc, doc.documentElement, "items", [
+    {name: "example", active: true, count: 2}
+]);
+WScript.Echo(doc.xml);
+```
 
 ## Tests
 
