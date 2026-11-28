@@ -1,0 +1,59 @@
+// Exercise each standalone script and emit its assertions as XML.
+var report = newReport("helpers");
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+var shell = new ActiveXObject("WScript.Shell");
+var dir = fso.BuildPath(fso.GetSpecialFolder(2), fso.GetTempName());
+fso.CreateFolder(dir);
+var reg = "HKCU\\Software\\JScriptScriptsTest\\";
+var process = shell.Environment("PROCESS");
+
+function invoke(name, args) {
+    var result = runScript(name, args);
+    if (!check(report, name + " exit code", 0, result.code)) {
+        xmlElement(report, report.documentElement, "stderr", result.errors);
+        throw new Error(name + " failed");
+    }
+    return result.output;
+}
+
+try {
+    var file = fso.BuildPath(dir, "example.xml");
+    var doc = newXml("root");
+    xmlElement(doc, doc.documentElement, "item", "hello", {id: 1});
+    xmlSave(doc, file);
+    var output = invoke("getXml.js", [file, "/root/item"]);
+    check(report, "XPath output", "hello", parseXml(output).documentElement.text);
+
+    output = invoke("getChildItem.js", [dir]);
+    check(report, "directory contents", file, output, ("\n" + output.replace(/\r/g, "") + "\n").indexOf("\n" + file + "\n") !== -1);
+
+    var info = parseXml(invoke("getFileInfo.js", [file])).documentElement;
+    check(report, "file name", "example.xml", info.getAttribute("name"));
+    check(report, "file size", fso.GetFile(file).Size, info.getAttribute("size"));
+
+    process("JSCRIPT_TEST") = "present";
+    output = invoke("getEnvironment.js", ["PROCESS"]);
+    var present = ("\n" + output.replace(/\r/g, "") + "\n").indexOf("\nJSCRIPT_TEST=present\n") !== -1;
+    check(report, "environment variable", "JSCRIPT_TEST=present", present ? "JSCRIPT_TEST=present" : "missing");
+
+    shell.RegWrite(reg + "Example", "hello", "REG_SZ");
+    check(report, "registry value", "hello", invoke("getRegistryValue.js", [reg + "Example"]));
+
+    check(report, "Desktop folder", shell.SpecialFolders("Desktop"), invoke("getSpecialFolder.js", ["Desktop"]));
+
+    var link = fso.BuildPath(dir, "example.lnk");
+    var target = shell.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\cmd.exe";
+    invoke("newShortcut.js", [link, target, "/c exit 0"]);
+    var shortcut = shell.CreateShortcut(link);
+    check(report, "shortcut target", target, shortcut.TargetPath);
+    check(report, "shortcut arguments", "/c exit 0", shortcut.Arguments);
+
+    check(report, "command exit code", 7, runScript("invokeCommand.js", ["cmd.exe /c exit 7"]).code);
+} catch (e) {
+    check(report, "unexpected error", "none", e.message, false);
+} finally {
+    fso.DeleteFolder(dir, true);
+    process.Remove("JSCRIPT_TEST");
+    try { shell.RegDelete(reg + "Example"); shell.RegDelete(reg); } catch (e) {}
+}
+finishReport(report);

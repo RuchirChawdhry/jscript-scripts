@@ -38,6 +38,18 @@ Run the WSF using `cscript //nologo example.wsf`.
 
 XML functions: `newXml`, `parseXml`, `loadXml`, `xmlElement`, `xmlComment`, `xmlSelect`, `xmlSave`. MSXML 3.0 supplies parsing, XPath, escaping and serialization.
 
+## Tests
+
+All test suites use `helpers/xml.js` and `tests/report.js` to emit XML assertions containing expected and actual values. Run from the repository root:
+
+```cmd
+cscript //nologo tests\getHwnd.test.wsf
+cscript //nologo tests\xml.test.wsf
+cscript //nologo tests\helpers.test.wsf
+```
+
+The HWND suite opens Explorer, records its expected handle, lists the handles returned by `getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.
+
 ## Compatibility
 
-CI uses Windows Server 2022. Scripts use classic JScript syntax. XML requires MSXML 3.0; Windows 98 SE must have the necessary WSH and MSXML versions installed. Get-HWND enumerates Shell windows. Windows 98 execution has not been validated.
+CI uses Windows Server 2022. Scripts use classic JScript syntax. XML requires MSXML 3.0; Windows 98 SE must have the necessary WSH and MSXML versions installed. getHwnd.js enumerates Shell windows. Windows 98 execution has not been validated.

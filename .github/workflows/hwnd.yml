@@ -1,12 +1,11 @@
 name: JScript HWND test
-
 on:
   push:
     paths:
       - '**.js'
+      - '**.wsf'
       - '.github/workflows/hwnd.yml'
   workflow_dispatch:
-
 jobs:
   test:
     runs-on: windows-2022
@@ -15,4 +14,4 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Open Explorer and verify getHwnd.js output
         shell: cmd
-        run: cscript //nologo //E:JScript tests\getHwnd.test.js
+        run: cscript //nologo tests\getHwnd.test.wsf
