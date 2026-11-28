@@ -1,6 +1,6 @@
 /**
  * @file Creates a local mailslot and receives a bounded number of messages.
- * @example cscript //nologo readMailslot.js retro 3 10000
+ * @example cscript //nologo src\readMailslot.js retro 3 10000
  * @requires native/mailslot.exe
  * @requires helpers/xml.js
  * @requires helpers/mailslot.js
@@ -18,7 +18,7 @@ eval(source);
 
 var args = WScript.Arguments;
 if (args.Count() === 1 && args.Item(0) === "--help") {
-    WScript.Echo("Usage: readMailslot.js <name> [count=1] [timeoutMs=10000]");
+    WScript.Echo("Usage: cscript //nologo src\\readMailslot.js <name> [count=1] [timeoutMs=10000]");
     WScript.Quit(0);
 }
 try {
@@ -30,7 +30,7 @@ try {
     if (count !== Math.floor(count) || count < 1 || count > 100 ||
         timeout !== Math.floor(timeout) || timeout < 1 || timeout > 60000)
         throw new Error("Count must be 1..100; timeoutMs must be 1..60000");
-    var exe = fso.BuildPath(scriptDir, "native\\mailslot.exe");
+    var exe = fso.BuildPath(fso.GetParentFolderName(scriptDir), "native\\mailslot.exe");
     var shell = new ActiveXObject("WScript.Shell");
     var child = shell.Exec('"' + exe + '" receive ' + name + " " + count + " " + timeout);
     var items = [];

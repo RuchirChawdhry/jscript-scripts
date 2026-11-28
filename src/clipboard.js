@@ -2,27 +2,27 @@
  * @file Reads, writes or clears clipboard text using MSHTML clipboardData.
  * @requires htmlfile (MSHTML / Internet Explorer runtime)
  *
- * Usage: cscript //nologo clipboard.js get
- *        cscript //nologo clipboard.js set <text|--stdin>
- *        cscript //nologo clipboard.js clear
+ * Usage: cscript //nologo src\clipboard.js get
+ *        cscript //nologo src\clipboard.js set <text|--stdin>
+ *        cscript //nologo src\clipboard.js clear
  *
  * get writes clipboard text to stdout without adding a newline.
  * set replaces clipboard text. --stdin reads all redirected input.
  * clear calls clearData("Text"). Clipboard access is session-specific
  * and can be restricted by MSHTML security settings.
  *
- * @example cscript //nologo clipboard.js get
- * @example cscript //nologo clipboard.js set "Hello from JScript"
- * @example type report.txt | cscript //nologo clipboard.js set --stdin
- * @example cscript //nologo clipboard.js get > report.txt
- * @example cscript //nologo clipboard.js clear
+ * @example cscript //nologo src\clipboard.js get
+ * @example cscript //nologo src\clipboard.js set "Hello from JScript"
+ * @example type report.txt | cscript //nologo src\clipboard.js set --stdin
+ * @example cscript //nologo src\clipboard.js get > report.txt
+ * @example cscript //nologo src\clipboard.js clear
  *
  * Windows 98 SE: depends on the installed MSHTML clipboardData interface.
  * Uses the Text format; other clipboard formats are not exposed here.
  */
 
 var args = WScript.Arguments;
-var usage = "Usage: cscript //nologo clipboard.js get | set <text|--stdin> | clear";
+var usage = "Usage: cscript //nologo src\\clipboard.js get | set <text|--stdin> | clear";
 
 if (!args.Count()) {
     WScript.StdErr.WriteLine(usage);

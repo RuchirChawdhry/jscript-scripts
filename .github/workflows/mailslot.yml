@@ -2,13 +2,13 @@ name: JScript mailslot tests
 on:
   push:
     paths:
-      - 'writeMailslot.js'
-      - 'readMailslot.js'
+      - 'src/writeMailslot.js'
+      - 'src/readMailslot.js'
       - 'native/**'
       - 'tests/*Mailslot*'
       - 'tests/mailslotAccess*'
-      - 'helpers/mailslot.js'
-      - 'helpers/xml.js'
+      - 'src/helpers/mailslot.js'
+      - 'src/helpers/xml.js'
       - 'tests/report.js'
       - '.github/workflows/mailslot.yml'
   workflow_dispatch:

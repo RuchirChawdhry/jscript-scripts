@@ -6,7 +6,7 @@ var components = [
         "id": "{52CFD729-2C58-4C6D-81F9-E320BF06C65D}",
         "description": "XML utilities",
         "sources": [
-            "helpers/xml.js"
+            "src/helpers/xml.js"
         ],
         "properties": [
             [
@@ -59,8 +59,8 @@ var components = [
         "id": "{64646064-716B-4C3E-9DB2-5A917E172683}",
         "description": "Filesystem utilities",
         "sources": [
-            "helpers/xml.js",
-            "helpers/filesystem.js"
+            "src/helpers/xml.js",
+            "src/helpers/filesystem.js"
         ],
         "properties": [
             [
@@ -159,8 +159,8 @@ var components = [
         "id": "{50B5D120-FC18-48D9-A85A-9509D5B10C2E}",
         "description": "Windows Shell utilities",
         "sources": [
-            "helpers/xml.js",
-            "helpers/shell.js"
+            "src/helpers/xml.js",
+            "src/helpers/shell.js"
         ],
         "properties": [
             [
@@ -236,8 +236,8 @@ var components = [
         "id": "{B8887475-5B4D-4D7B-9D40-BD5C055DE278}",
         "description": "Binary and PE inspection",
         "sources": [
-            "helpers/xml.js",
-            "helpers/binary.js"
+            "src/helpers/xml.js",
+            "src/helpers/binary.js"
         ],
         "properties": [
             [
@@ -265,7 +265,7 @@ var components = [
         "id": "{5B8B7A81-A73D-4E09-AD95-9EB880EF23CC}",
         "description": "Network identity and local mailslots",
         "sources": [
-            "helpers/mailslot.js"
+            "src/helpers/mailslot.js"
         ],
         "properties": [
             [

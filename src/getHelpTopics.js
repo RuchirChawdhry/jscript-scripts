@@ -3,12 +3,12 @@
  * @requires WScript.Shell, Scripting.FileSystemObject, helpers/xml.js
  * @requires hh.exe for CHM extraction
  *
- * Usage: cscript //nologo getHelpTopics.js <chm-file-or-directory>
+ * Usage: cscript //nologo src\getHelpTopics.js <chm-file-or-directory>
  *
- * @example cscript //nologo getHelpTopics.js C:\WINDOWS\HELP\NOTEPAD.CHM
- * @example cscript //nologo getHelpTopics.js "C:\My Help\manual.chm"
- * @example cscript //nologo getHelpTopics.js C:\ExtractedHelp
- * @example cscript //nologo getHelpTopics.js manual.chm > topics.xml
+ * @example cscript //nologo src\getHelpTopics.js C:\WINDOWS\HELP\NOTEPAD.CHM
+ * @example cscript //nologo src\getHelpTopics.js "C:\My Help\manual.chm"
+ * @example cscript //nologo src\getHelpTopics.js C:\ExtractedHelp
+ * @example cscript //nologo src\getHelpTopics.js manual.chm > topics.xml
  *
  * Output: /helpTopics/items/item, with path and optional title.
  * Paths are relative to the extracted help root, using forward slashes.
@@ -73,7 +73,7 @@ var temp = null;
 var exitCode = 0;
 try {
     if (WScript.Arguments.Count() !== 1) {
-        throw new Error("Usage: cscript //nologo getHelpTopics.js <chm-file-or-directory>");
+        throw new Error("Usage: cscript //nologo src\\getHelpTopics.js <chm-file-or-directory>");
     }
     var input = fso.GetAbsolutePathName(WScript.Arguments.Item(0));
     var root;

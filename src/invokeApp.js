@@ -1,6 +1,6 @@
 /**
  * @file Launches a registered application asynchronously.
- * @example cscript //nologo invokeApp.js notepad
+ * @example cscript //nologo src\invokeApp.js notepad
  * @requires WScript.Shell
  */
 
@@ -12,7 +12,7 @@ var apps = {
 };
 
 if (WScript.Arguments.length !== 1) {
-    WScript.Echo("Usage: cscript //nologo invokeApp.js <app>");
+    WScript.Echo("Usage: cscript //nologo src\\invokeApp.js <app>");
     WScript.Quit(1);
 }
 

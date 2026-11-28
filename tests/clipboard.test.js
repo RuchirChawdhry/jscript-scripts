@@ -14,7 +14,7 @@ try {
     check(report, "get text", text, result.output);
 
     var multiline = "First line\r\nSecond line";
-    var child = shell.Exec('"' + WScript.FullName + '" //nologo //E:JScript clipboard.js set --stdin');
+    var child = shell.Exec('"' + WScript.FullName + '" //nologo //E:JScript src\\clipboard.js set --stdin');
     child.StdIn.Write(multiline);
     child.StdIn.Close();
     child.StdOut.ReadAll();
@@ -22,7 +22,7 @@ try {
     check(report, "stdin set exit code", 0, child.ExitCode);
     check(report, "stdin clipboard contents", multiline, clipboard.getData("Text"));
 
-    child = shell.Exec('"' + WScript.FullName + '" //nologo //E:JScript clipboard.js get');
+    child = shell.Exec('"' + WScript.FullName + '" //nologo //E:JScript src\\clipboard.js get');
     var output = child.StdOut.ReadAll();
     child.StdErr.ReadAll();
     check(report, "get preserves multiline text", multiline, output);

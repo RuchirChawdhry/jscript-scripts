@@ -1,7 +1,7 @@
 /**
  * @file Runs a command synchronously and propagates its exit code.
  * Pass the entire command line as a single argument.
- * @example cscript //nologo invokeCommand.js "cmd.exe /c echo Hello"
+ * @example cscript //nologo src\invokeCommand.js "cmd.exe /c echo Hello"
  * @requires WScript.Shell
  */
 

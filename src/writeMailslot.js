@@ -1,7 +1,7 @@
 /**
  * @file Sends text to an existing local Windows mailslot.
- * @example cscript //nologo writeMailslot.js retro "Hello"
- * @example type message.xml | cscript //nologo writeMailslot.js retro --stdin
+ * @example cscript //nologo src\writeMailslot.js retro "Hello"
+ * @example type message.xml | cscript //nologo src\writeMailslot.js retro --stdin
  * @requires Scripting.FileSystemObject
  * @requires helpers/xml.js
  * @requires helpers/mailslot.js

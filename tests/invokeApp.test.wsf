@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <job id="invokeApp">
-  <script language="JScript" src="../helpers/xml.js"/>
+  <script language="JScript" src="../src/helpers/xml.js"/>
   <script language="JScript" src="report.js"/>
   <script language="JScript" src="invokeApp.test.js"/>
 </job>

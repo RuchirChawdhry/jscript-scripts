@@ -1,8 +1,8 @@
 /**
  * @file Integration tests for actual local mailslots using independent native peers.
  * @example cscript //nologo tests\writeMailslot.test.wsf
- * @requires helpers/xml.js
- * @requires helpers/mailslot.js
+ * @requires src/helpers/xml.js
+ * @requires src/helpers/mailslot.js
  * @requires tests/report.js
  */
 var report = newReport("mailslot");
@@ -26,7 +26,7 @@ function collect(child) {
  * @param {boolean} stdin Send through stdin instead of argument.
  */
 function sendJs(name, message, stdin) {
-    var command = host + "writeMailslot.js " + name + (stdin ? " --stdin" : ' "' + message + '"');
+    var command = host + "src\\writeMailslot.js " + name + (stdin ? " --stdin" : ' "' + message + '"');
     var child = shell.Exec(command);
     if (stdin) { child.StdIn.Write(message); child.StdIn.Close(); }
     var result = collect(child);
@@ -43,7 +43,7 @@ function sendJs(name, message, stdin) {
  * @returns {Object} Reader subprocess after real readiness acknowledgement.
  */
 function startJsReader(name, count, timeout) {
-    var reader = shell.Exec(host + "readMailslot.js " + name + " " + count + " " + timeout);
+    var reader = shell.Exec(host + "src\\readMailslot.js " + name + " " + count + " " + timeout);
     var ready = reader.StdErr.ReadLine();
     if (!check(report, "reader ready " + name, "READY", ready)) throw new Error("Reader failed to start");
     return reader;
@@ -88,7 +88,7 @@ try {
     parsed = parseXml(result.output);
     check(report, "roundtrip text", "A & <B>", parsed.selectSingleNode("/mailslotRead/items/item/message").text);
 
-    var missing = collect(shell.Exec(host + "writeMailslot.js missing-" + suffix + " hello"));
+    var missing = collect(shell.Exec(host + "src\\writeMailslot.js missing-" + suffix + " hello"));
     check(report, "missing receiver writer exit", 1, missing.code);
     check(report, "missing receiver no acknowledgement", "", missing.output);
     reader = startJsReader("js-timeout-" + suffix, 1, 300);

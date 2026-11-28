@@ -40,7 +40,7 @@ Properties: `Version` (read-only), `ComputerName` (read-only), `UserName` (read-
 
 Methods: `MailslotPath(name)`, `MailslotHex(text)`, `MailslotText(hex)`, `SendMailslot(name, text)`, `NetworkDrives()`, `PrinterConnections()`.
 
-XML NewDocument, Parse and Load return MSXML DOM objects; AppendElement and AppendComment return nodes; Select returns a node list. FileInfo, ChildItems, ContextMenu, ControlPanelItems, InvokeContextMenu, InvokeVerb and PeHeader return XML strings with the existing CLI schemas. FileSystem GetFile/GetFolder and Shell Item/Environment/Windows return native COM objects. Unicode selects UTF-16LE with BOM versus system ANSI for text I/O. Registry Read returns the native VARIANT; ReadText converts array values to comma-separated text. Registry Write accepts WScript.Shell supported types (e.g. REG_SZ or REG_DWORD). Delete can remove values or keys according to WSH semantics. Shell CurrentDirectory changes the host process working directory; WindowStyle affects Run. Invoke methods report dispatch rather than completion. Binary ReadHex returns lowercase hex for at most 1 MiB per call. Network drive/printer collections contain alternating local and remote names. Mailslot methods operate on existing local slots; SendMailslot requires a receiver. Native receive remains in readMailslot.js/native/mailslot.exe, not a WSC method. No WMI or PowerShell required by components.
+XML NewDocument, Parse and Load return MSXML DOM objects; AppendElement and AppendComment return nodes; Select returns a node list. FileInfo, ChildItems, ContextMenu, ControlPanelItems, InvokeContextMenu, InvokeVerb and PeHeader return XML strings with the existing CLI schemas. FileSystem GetFile/GetFolder and Shell Item/Environment/Windows return native COM objects. Unicode selects UTF-16LE with BOM versus system ANSI for text I/O. Registry Read returns the native VARIANT; ReadText converts array values to comma-separated text. Registry Write accepts WScript.Shell supported types (e.g. REG_SZ or REG_DWORD). Delete can remove values or keys according to WSH semantics. Shell CurrentDirectory changes the host process working directory; WindowStyle affects Run. Invoke methods report dispatch rather than completion. Binary ReadHex returns lowercase hex for at most 1 MiB per call. Network drive/printer collections contain alternating local and remote names. Mailslot methods operate on existing local slots; SendMailslot requires a receiver. Native receive remains in src/readMailslot.js and native/mailslot.exe, not a WSC method. No WMI or PowerShell required by components.
 
 ## Registration-free use
 
@@ -66,8 +66,8 @@ To register locally, use the WSC file's Explorer Register command or the compati
 ## Build and test
 
 ```cmd
-cscript //nologo buildComponents.js
-cscript //nologo buildComponents.js --check
+cscript //nologo src\buildComponents.js
+cscript //nologo src\buildComponents.js --check
 cscript //nologo tests\components.test.wsf
 cscript //nologo tests\components.vbs
 ```

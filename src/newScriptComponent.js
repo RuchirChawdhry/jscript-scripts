@@ -2,7 +2,7 @@
  * @file Generates a Windows Script Component from JScript and public method signatures.
  * @requires Scripting.FileSystemObject, MSXML2.DOMDocument.3.0
  *
- * Usage: cscript //nologo newScriptComponent.js <output.wsc> <progid> <description> <version> <classid|-> <source.js> "<Method(a,b)>" ...
+ * Usage: cscript //nologo src\newScriptComponent.js <output.wsc> <progid> <description> <version> <classid|-> <source.js> "<Method(a,b)>" ...
  *
  * Provide a unique CLSID in braces, or "-" to omit it and let registration
  * assign one. Keep the same explicit CLSID when updating a component.
@@ -12,8 +12,8 @@
  * Source is read using the system ANSI code page; XML output is UTF-8.
  * Existing output files are not overwritten. No code is executed or registered.
  *
- * @example cscript //nologo newScriptComponent.js Math.wsc Retro.Math "Math utilities" 1.0 "{67F52E75-7CE3-4C22-A514-CED381BA16B0}" math.js "Add(a,b)" "Multiply(a,b)"
- * @example cscript //nologo newScriptComponent.js Tools.wsc Retro.Tools "Tools" 1.0 - tools.js "Version()" "Join(a,b)"
+ * @example cscript //nologo src\newScriptComponent.js Math.wsc Retro.Math "Math utilities" 1.0 "{67F52E75-7CE3-4C22-A514-CED381BA16B0}" math.js "Add(a,b)" "Multiply(a,b)"
+ * @example cscript //nologo src\newScriptComponent.js Tools.wsc Retro.Tools "Tools" 1.0 - tools.js "Version()" "Join(a,b)"
  *
  * Test without registration in a separate JScript:
  *   var obj = GetObject("script:C:\\Retro\\Math.wsc");
@@ -47,7 +47,7 @@ function element(doc, parent, name, attributes) {
 
 try {
     if (args.Count() < 7) {
-        throw new Error('Usage: cscript //nologo newScriptComponent.js <output.wsc> <progid> <description> <version> <classid|-> <source.js> "Method(a,b)" ...');
+        throw new Error('Usage: cscript //nologo src\\newScriptComponent.js <output.wsc> <progid> <description> <version> <classid|-> <source.js> "Method(a,b)" ...');
     }
 
     var output = fso.GetAbsolutePathName(args.Item(0));

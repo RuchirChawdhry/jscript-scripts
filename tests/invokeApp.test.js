@@ -1,7 +1,7 @@
 /**
  * @file Integration test for Notepad invocation only.
  * @example cscript //nologo tests\invokeApp.test.wsf
- * @requires helpers/xml.js
+ * @requires src/helpers/xml.js
  * @requires tests/report.js
  */
 
@@ -23,7 +23,7 @@ for (; !processes.atEnd(); processes.moveNext()) {
 
 var launched = null;
 try {
-    var code = shell.Run('"' + WScript.FullName + '" //nologo //E:JScript invokeApp.js notepad', 1, true);
+    var code = shell.Run('"' + WScript.FullName + '" //nologo //E:JScript src\\invokeApp.js notepad', 1, true);
     check(report, "Notepad invocation exit code", 0, code);
 
     // Poll for a process created after the baseline snapshot.

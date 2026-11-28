@@ -1,7 +1,7 @@
 /**
  * @file Reads a registry value and prints it to standard output.
  * Array-valued registry data is printed as comma-separated values.
- * @example cscript //nologo getRegistryValue.js "HKCU\Software\Vendor\Value"
+ * @example cscript //nologo src\getRegistryValue.js "HKCU\Software\Vendor\Value"
  * @requires WScript.Shell
  */
 

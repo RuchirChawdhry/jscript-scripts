@@ -1,6 +1,6 @@
 /**
  * @file Enumerates Shell automation verbs for a filesystem item.
- * @example cscript //nologo getContextMenu.js "C:\Windows\notepad.exe"
+ * @example cscript //nologo src\getContextMenu.js "C:\Windows\notepad.exe"
  * @requires Shell.Application
  * @requires helpers/xml.js
  * @requires helpers/shell.js

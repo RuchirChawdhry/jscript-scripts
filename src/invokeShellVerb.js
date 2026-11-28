@@ -1,6 +1,6 @@
 /**
  * @file Dispatches a canonical Shell verb using ShellExecute.
- * @example cscript //nologo invokeShellVerb.js "C:\Windows" open
+ * @example cscript //nologo src\invokeShellVerb.js "C:\Windows" open
  * @requires Shell.Application
  * @requires helpers/xml.js
  */

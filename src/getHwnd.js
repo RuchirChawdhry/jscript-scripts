@@ -1,6 +1,6 @@
 /**
  * @file Prints the native HWND of each open Shell window, one per line.
- * @example cscript //nologo getHwnd.js
+ * @example cscript //nologo src\getHwnd.js
  * @requires Shell.Application
  */
 

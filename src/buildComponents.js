@@ -1,11 +1,11 @@
 /**
  * @file Rebuilds standalone WSC files from the shared sources and manifest.
- * @example cscript //nologo buildComponents.js
- * @example cscript //nologo buildComponents.js --check
+ * @example cscript //nologo src\buildComponents.js
+ * @example cscript //nologo src\buildComponents.js --check
  * No registration or third-party dependencies. --check does not write files.
  */
 var fso = new ActiveXObject("Scripting.FileSystemObject");
-var root = fso.GetParentFolderName(WScript.ScriptFullName);
+var root = fso.GetParentFolderName(fso.GetParentFolderName(WScript.ScriptFullName));
 function read(path) {
     var stream = fso.OpenTextFile(fso.BuildPath(root, path.replace(/\//g, "\\")), 1);
     try { return stream.ReadAll(); } finally { stream.Close(); }

@@ -1,7 +1,7 @@
 /**
  * @file Reads XML and optionally prints nodes selected by an XPath expression.
  * Exit code 1 indicates that the document could not be loaded.
- * @example cscript //nologo getXml.js report.xml "/report/item"
+ * @example cscript //nologo src\getXml.js report.xml "/report/item"
  * @requires MSXML2.DOMDocument.3.0
  */
 

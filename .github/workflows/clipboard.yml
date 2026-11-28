@@ -2,11 +2,11 @@ name: JScript MSHTML clipboard tests
 on:
   push:
     paths:
-      - 'clipboard.js'
+      - 'src/clipboard.js'
       - 'tests/clipboard.test.js'
       - 'tests/clipboard.test.wsf'
       - 'tests/report.js'
-      - 'helpers/xml.js'
+      - 'src/helpers/xml.js'
       - '.github/workflows/clipboard.yml'
   workflow_dispatch:
 jobs:

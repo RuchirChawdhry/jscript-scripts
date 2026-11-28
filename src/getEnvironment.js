@@ -2,7 +2,7 @@
  * @file Lists environment variables as NAME=VALUE lines.
  * @requires WScript.Shell
  *
- * Usage: cscript //nologo getEnvironment.js [scope]
+ * Usage: cscript //nologo src\getEnvironment.js [scope]
  *
  * Scope (optional):
  *   PROCESS  Current process environment (default).
@@ -12,14 +12,14 @@
  *
  * Windows 98 SE: use PROCESS; other scopes are not guaranteed to be supported.
  *
- * @example cscript //nologo getEnvironment.js
- * @example cscript //nologo getEnvironment.js PROCESS
- * @example cscript //nologo getEnvironment.js USER
- * @example cscript //nologo getEnvironment.js SYSTEM
- * @example cscript //nologo getEnvironment.js VOLATILE
+ * @example cscript //nologo src\getEnvironment.js
+ * @example cscript //nologo src\getEnvironment.js PROCESS
+ * @example cscript //nologo src\getEnvironment.js USER
+ * @example cscript //nologo src\getEnvironment.js SYSTEM
+ * @example cscript //nologo src\getEnvironment.js VOLATILE
  *
  * Save the process environment to a text file:
- * @example cscript //nologo getEnvironment.js PROCESS > environment.txt
+ * @example cscript //nologo src\getEnvironment.js PROCESS > environment.txt
  *
  * Example output:
  *   windir=C:\WINDOWS

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <job id="components">
-  <script language="JScript" src="../helpers/xml.js"/>
+  <script language="JScript" src="../src/helpers/xml.js"/>
   <script language="JScript" src="report.js"/>
   <script language="JScript" src="components.test.js"/>
 </job>

@@ -3,12 +3,12 @@
  * @requires Scripting.FileSystemObject
  * @requires MSXML2.DOMDocument.3.0
  *
- * Usage: cscript //nologo getFileInfo.js <file>
+ * Usage: cscript //nologo src\getFileInfo.js <file>
  *
- * @example cscript //nologo getFileInfo.js report.xml
- * @example cscript //nologo getFileInfo.js C:\WINDOWS\NOTEPAD.EXE
- * @example cscript //nologo getFileInfo.js "C:\My Documents\report.txt"
- * @example cscript //nologo getFileInfo.js report.txt > metadata.xml
+ * @example cscript //nologo src\getFileInfo.js report.xml
+ * @example cscript //nologo src\getFileInfo.js C:\WINDOWS\NOTEPAD.EXE
+ * @example cscript //nologo src\getFileInfo.js "C:\My Documents\report.txt"
+ * @example cscript //nologo src\getFileInfo.js report.txt > metadata.xml
  *
  * Output: a file element with metadata attributes.
  * Size is in bytes. Dates use the system date format, as in earlier versions.
@@ -26,7 +26,7 @@ helper.Close();
 eval(source);
 
 if (WScript.Arguments.Count() !== 1) {
-    WScript.Echo("Usage: cscript //nologo getFileInfo.js <file>");
+    WScript.Echo("Usage: cscript //nologo src\\getFileInfo.js <file>");
     WScript.Quit(1);
 }
 WScript.Echo(fileInfoXml(WScript.Arguments.Item(0)));

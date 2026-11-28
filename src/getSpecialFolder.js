@@ -1,6 +1,6 @@
 /**
  * @file Resolves a named Windows special folder to its path.
- * @example cscript //nologo getSpecialFolder.js Desktop
+ * @example cscript //nologo src\getSpecialFolder.js Desktop
  * @requires WScript.Shell
  */
 

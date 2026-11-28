@@ -1,7 +1,7 @@
 /**
- * @file Enumerates items in the Control Panel Shell namespace (CSIDL_CONTROLS).
- * @example cscript //nologo getControlPanelItems.js
- * @requires Shell.Application
+ * @file Lists immediate subdirectories and files as XML.
+ * @example cscript //nologo src\getChildItem.js "C:\Windows"
+ * @requires Scripting.FileSystemObject
  * @requires helpers/xml.js
  */
 
@@ -11,9 +11,9 @@ var helper = fso.OpenTextFile(fso.BuildPath(scriptDir, "helpers\\xml.js"), 1);
 var source = helper.ReadAll();
 helper.Close();
 eval(source);
-var helper = fso.OpenTextFile(fso.BuildPath(scriptDir, "helpers\\shell.js"), 1);
+var helper = fso.OpenTextFile(fso.BuildPath(scriptDir, "helpers\\filesystem.js"), 1);
 var source = helper.ReadAll();
 helper.Close();
 eval(source);
 
-WScript.Echo(controlPanelXml());
+WScript.Echo(childItemsXml(WScript.Arguments.Item(0)));

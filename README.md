@@ -1,49 +1,49 @@
 # jscript-scripts
 
-Standalone Windows Script Host JScript utilities and reusable COM helpers. No Node.js, third-party packages or compiled code. Run with `cscript //nologo`.
+Standalone Windows Script Host JScript utilities and reusable COM helpers. No Node.js, third-party packages or compiled code. Run from the repository root with `cscript //nologo src\\<script>.js` (use the actual script name). Production scripts and shared helpers live under `src/`; COM components, tests and native code retain separate directories.
 
 | Script | Example arguments |
 | --- | --- |
-| `getHwnd.js` | none |
-| `getXml.js` | `report.xml "/report/item"` |
-| `getChildItem.js` | `C:\Windows` |
-| `getFileInfo.js` | `report.xml` |
-| `getRegistryValue.js` | `"HKCU\Software\Example\Value"` |
-| `getEnvironment.js` | `PROCESS` |
-| `clipboard.js` | `get`, `set "Hello"`, `clear` |
-| `getSpecialFolder.js` | `Desktop` |
-| `getSpecialFolders.js` | none |
-| `getHelpTopics.js` | `manual.chm` |
-| `newTextFile.js` | `report.txt "First line" "Second line"` |
-| `newScriptComponent.js` | `Math.wsc Retro.Math "Math utilities" 1.0 - math.js "Add(a,b)" "Multiply(a,b)"` |
-| `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
-| `invokeCommand.js` | `"cmd.exe /c exit 7"` |
-| `invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
-| `getFileVersion.js` | `C:\Windows\System32\kernel32.dll` |
-| `getContextMenu.js` | `C:\Windows` |
-| `invokeContextMenu.js` | `C:\Windows 0` |
-| `getControlPanelItems.js` | none |
-| `invokeShellVerb.js` | `C:\Windows open` |
-| `getPeHeader.js` | `C:\Windows\System32\kernel32.dll` |
-| `writeMailslot.js` | `retro "Hello"` |
-| `readMailslot.js` | `retro 3 10000` |
+| `src/getHwnd.js` | none |
+| `src/getXml.js` | `report.xml "/report/item"` |
+| `src/getChildItem.js` | `C:\Windows` |
+| `src/getFileInfo.js` | `report.xml` |
+| `src/getRegistryValue.js` | `"HKCU\Software\Example\Value"` |
+| `src/getEnvironment.js` | `PROCESS` |
+| `src/clipboard.js` | `get`, `set "Hello"`, `clear` |
+| `src/getSpecialFolder.js` | `Desktop` |
+| `src/getSpecialFolders.js` | none |
+| `src/getHelpTopics.js` | `manual.chm` |
+| `src/newTextFile.js` | `report.txt "First line" "Second line"` |
+| `src/newScriptComponent.js` | `Math.wsc Retro.Math "Math utilities" 1.0 - math.js "Add(a,b)" "Multiply(a,b)"` |
+| `src/newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
+| `src/invokeCommand.js` | `"cmd.exe /c exit 7"` |
+| `src/invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
+| `src/getFileVersion.js` | `C:\Windows\System32\kernel32.dll` |
+| `src/getContextMenu.js` | `C:\Windows` |
+| `src/invokeContextMenu.js` | `C:\Windows 0` |
+| `src/getControlPanelItems.js` | none |
+| `src/invokeShellVerb.js` | `C:\Windows open` |
+| `src/getPeHeader.js` | `C:\Windows\System32\kernel32.dll` |
+| `src/writeMailslot.js` | `retro "Hello"` |
+| `src/readMailslot.js` | `retro 3 10000` |
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
-`getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path, plus extension and size in bytes for files). It loads `helpers/xml.js` relative to its own location and does not recurse.
+`src/getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path, plus extension and size in bytes for files). It loads `helpers/xml.js` relative to its own location (under `src/`) and does not recurse.
 
-`getSpecialFolders.js` lists all 16 documented WScript.Shell special folder names in `/specialFolders/items/item`. Each record has `name` and `available`; `path` is included when the API returns a nonempty path. Availability means the API resolved a path, not that the directory exists on disk. This is the WSH collection, not the full Shell namespace or modern Known Folder catalog.
+`src/getSpecialFolders.js` lists all 16 documented WScript.Shell special folder names in `/specialFolders/items/item`. Each record has `name` and `available`; `path` is included when the API returns a nonempty path. Availability means the API resolved a path, not that the directory exists on disk. This is the WSH collection, not the full Shell namespace or modern Known Folder catalog.
 
-`getFileInfo.js` returns comprehensive FSO file metadata in a single `<file>` element. Existing attributes (`name`, `path`, `size`, `type`, `attributes`, `modified`) are preserved. New attributes: `shortName`, `shortPath`, `created`, `accessed`, `drive`, `parentFolder`, `baseName`, `extension`, `attributeNames` (comma-separated decoded FSO flags), and `unknownAttributeBits` (numeric mask of unrecognized bits). Dates retain the original system-formatted representation. Short names, file type descriptions and timestamp precision depend on the host and filesystem.
+`src/getFileInfo.js` returns comprehensive FSO file metadata in a single `<file>` element. Existing attributes (`name`, `path`, `size`, `type`, `attributes`, `modified`) are preserved. New attributes: `shortName`, `shortPath`, `created`, `accessed`, `drive`, `parentFolder`, `baseName`, `extension`, `attributeNames` (comma-separated decoded FSO flags), and `unknownAttributeBits` (numeric mask of unrecognized bits). Dates retain the original system-formatted representation. Short names, file type descriptions and timestamp precision depend on the host and filesystem.
 
 ## Clipboard text
 
 ```cmd
-cscript //nologo clipboard.js get
-cscript //nologo clipboard.js set "Hello from JScript"
-type report.txt | cscript //nologo clipboard.js set --stdin
-cscript //nologo clipboard.js get > report.txt
-cscript //nologo clipboard.js clear
+cscript //nologo src\clipboard.js get
+cscript //nologo src\clipboard.js set "Hello from JScript"
+type report.txt | cscript //nologo src\clipboard.js set --stdin
+cscript //nologo src\clipboard.js get > report.txt
+cscript //nologo src\clipboard.js clear
 ```
 
 The script uses MSHTML's htmlfile and clipboardData interface. Text is supplied as one argument or through stdin; get emits text without appending a newline. Set and clear change the current session clipboard. Access depends on the installed MSHTML version and security settings. The isolated clipboard integration test modifies and clears the runner clipboard; do not run it against a clipboard you need to preserve.
@@ -51,21 +51,21 @@ The script uses MSHTML's htmlfile and clipboardData interface. Text is supplied 
 ## HTML Help topics
 
 ```cmd
-cscript //nologo getHelpTopics.js C:\WINDOWS\HELP\NOTEPAD.CHM
-cscript //nologo getHelpTopics.js "C:\Extracted Help"
-cscript //nologo getHelpTopics.js manual.chm > topics.xml
+cscript //nologo src\getHelpTopics.js C:\WINDOWS\HELP\NOTEPAD.CHM
+cscript //nologo src\getHelpTopics.js "C:\Extracted Help"
+cscript //nologo src\getHelpTopics.js manual.chm > topics.xml
 ```
 
 The script uses the installed HTML Help viewer (hh.exe -decompile) to extract CHM files into a temporary directory, then recursively lists HTML and HTM files. It also accepts already extracted directories. Output contains relative paths and optional page titles, not the original contents tree or keyword index. Titles use the system ANSI code page with common entity decoding; other encodings and named entities may not be decoded correctly. Legacy HLP files are unsupported. Temporary extraction files are removed. CI covers directory enumeration and XML output; actual CHM extraction requires a compatible HTML Help runtime.
 
-`newTextFile.js` creates or overwrites an ANSI text file. Each argument after the filename is written as a separate CRLF-terminated line; omit all line arguments for an empty file. Quote paths and lines containing spaces. Existing parent directories are required.
+`src/newTextFile.js` creates or overwrites an ANSI text file. Each argument after the filename is written as a separate CRLF-terminated line; omit all line arguments for an empty file. Quote paths and lines containing spaces. Existing parent directories are required.
 
 ## Windows Script Components
 
 Generate a COM Automation component from any classic JScript source file and explicit public method signatures. For the example below, create your own `math.js` containing `Add(a, b)` and `Multiply(a, b)` functions:
 
 ```cmd
-cscript //nologo newScriptComponent.js Math.wsc Retro.Math "Math utilities" 1.0 "{67F52E75-7CE3-4C22-A514-CED381BA16B0}" math.js "Add(a,b)" "Multiply(a,b)"
+cscript //nologo src\newScriptComponent.js Math.wsc Retro.Math "Math utilities" 1.0 "{67F52E75-7CE3-4C22-A514-CED381BA16B0}" math.js "Add(a,b)" "Multiply(a,b)"
 ```
 
 Use a unique CLSID for your own component and retain it across updates, or use `-` to omit the CLSID. The generator reads ANSI source, emits UTF-8 XML with embedded CDATA, refuses to overwrite files and never executes or registers the supplied code. Public properties, events and type libraries are not generated by this version.
@@ -82,15 +82,15 @@ Alternatively, register from the final permanent path using a compatible `regsvr
 
 ## Reusable COM components
 
-See [components/README.md](components/README.md) for six standalone Windows Script Components (Retro.Xml, Retro.FileSystem, Retro.Registry, Retro.Shell, Retro.Binary, Retro.Network), their properties and methods, registration-free use, and regeneration. Core XML, filesystem, Shell, binary and mailslot code is shared with CLI utilities. Run `cscript //nologo buildComponents.js --check` to verify generated files.
+See [components/README.md](components/README.md) for six standalone Windows Script Components (Retro.Xml, Retro.FileSystem, Retro.Registry, Retro.Shell, Retro.Binary, Retro.Network), their properties and methods, registration-free use, and regeneration. Core XML, filesystem, Shell, binary and mailslot code is shared with CLI utilities. Run `cscript //nologo src\buildComponents.js --check` to verify generated files.
 
 ## Reusable XML helper
 
-Include `helpers/xml.js` in a Windows Script File (WSF) to share the functions without installing modules.
+Include `src/helpers/xml.js` in a Windows Script File (WSF) to share the functions without installing modules.
 
 ```xml
 <job>
-  <script language="JScript" src="helpers/xml.js"/>
+  <script language="JScript" src="src/helpers/xml.js"/>
   <script language="JScript"><![CDATA[
     var doc = newXml("report");
     var root = doc.documentElement;
@@ -154,21 +154,21 @@ WScript.Echo(doc.xml);
 ## Application launcher
 
 ```cmd
-cscript //nologo invokeApp.js notepad
-cscript //nologo invokeApp.js calculator
-cscript //nologo invokeApp.js paint
-cscript //nologo invokeApp.js explorer
+cscript //nologo src\invokeApp.js notepad
+cscript //nologo src\invokeApp.js calculator
+cscript //nologo src\invokeApp.js paint
+cscript //nologo src\invokeApp.js explorer
 ```
 
-`invokeApp.js` launches the selected application asynchronously with `WScript.Shell.Run`. Add a lowercase application name and its executable command to the `apps` dispatch table to extend it. Notepad, Calculator, Paint and Explorer are registered. Only Notepad invocation is tested in CI. A successful exit indicates dispatch, not application completion. The Windows CI test checks that a new Notepad process appears and terminates only the observed test process.
+`src/invokeApp.js` launches the selected application asynchronously with `WScript.Shell.Run`. Add a lowercase application name and its executable command to the `apps` dispatch table to extend it. Notepad, Calculator, Paint and Explorer are registered. Only Notepad invocation is tested in CI. A successful exit indicates dispatch, not application completion. The Windows CI test checks that a new Notepad process appears and terminates only the observed test process.
 
 ## Shell and executable inspection
 
-`getFileVersion.js` returns the native file version resource.
-`getContextMenu.js` enumerates automation-visible verbs with their original zero-based index, raw localized name and display label. It is not a capture of the full graphical context menu. Use the current enumeration to select an index for `invokeContextMenu.js`; indices are not stable across items or machines.
-`invokeShellVerb.js` dispatches a canonical verb (for example, `open`) with optional command-line arguments. Invocation reports indicate dispatch, not completion.
-`getControlPanelItems.js` enumerates the Control Panel Shell namespace.
-`getPeHeader.js` reads PE32 and PE32+ headers, data directories and section metadata through ADODB.Stream. Addresses up to 32 bits use decimal text; imageBase and flags use exact hexadecimal strings. A malformed or unsupported PE image exits nonzero.
+`src/getFileVersion.js` returns the native file version resource.
+`src/getContextMenu.js` enumerates automation-visible verbs with their original zero-based index, raw localized name and display label. It is not a capture of the full graphical context menu. Use the current enumeration to select an index for `src/invokeContextMenu.js`; indices are not stable across items or machines.
+`src/invokeShellVerb.js` dispatches a canonical verb (for example, `open`) with optional command-line arguments. Invocation reports indicate dispatch, not completion.
+`src/getControlPanelItems.js` enumerates the Control Panel Shell namespace.
+`src/getPeHeader.js` reads PE32 and PE32+ headers, data directories and section metadata through ADODB.Stream. Addresses up to 32 bits use decimal text; imageBase and flags use exact hexadecimal strings. A malformed or unsupported PE image exits nonzero.
 
 All six scripts emit structured XML through the shared helper.
 
@@ -183,9 +183,9 @@ cl /nologo /O2 /MT /Fe:native\mailslot.exe /Fo:native\mailslot.obj native\mailsl
 In separate console windows:
 
 ```cmd
-cscript //nologo readMailslot.js retro 2 10000
-cscript //nologo writeMailslot.js retro "Hello"
-cscript //nologo writeMailslot.js retro "World"
+cscript //nologo src\readMailslot.js retro 2 10000
+cscript //nologo src\writeMailslot.js retro "Hello"
+cscript //nologo src\writeMailslot.js retro "World"
 ```
 
 The reader announces READY on stderr when the slot exists, then writes an XML document on stdout after the requested message count or a per-message timeout. Exit codes: 0 complete, 1 error, 2 timeout. Each item contains exact hexadecimal bytes, length and ASCII text when representable. The writer accepts local simple names and 1–4096 XML-safe ASCII characters, including piped stdin via --stdin; its XML acknowledgement reports bytes submitted, not remote delivery. Mailslots are one-way, local only in these utilities. The modern compiler build is for Windows Server CI, not a verified Windows 98 binary.
@@ -194,7 +194,7 @@ Tests use real native peers in both directions, public CLI round trips and missi
 
 ## Tests
 
-All test suites use `helpers/xml.js` and `tests/report.js` to emit XML assertions containing expected and actual values. Run from the repository root:
+All test suites use `src/helpers/xml.js` and `tests/report.js` to emit XML assertions containing expected and actual values. Run from the repository root:
 
 ```cmd
 cscript //nologo tests\getHwnd.test.wsf
@@ -204,4 +204,4 @@ cscript //nologo tests\shellPe.test.wsf
 cscript //nologo tests\invokeApp.test.wsf
 ```
 
-The HWND suite opens Explorer, records its expected handle, lists the handles returned by `getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.
+The HWND suite opens Explorer, records its expected handle, lists the handles returned by `src/getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.

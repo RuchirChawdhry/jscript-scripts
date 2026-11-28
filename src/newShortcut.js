@@ -1,6 +1,6 @@
 /**
  * @file Creates a Windows shortcut with a target and optional arguments.
- * @example cscript //nologo newShortcut.js example.lnk "C:\Windows\notepad.exe"
+ * @example cscript //nologo src\newShortcut.js example.lnk "C:\Windows\notepad.exe"
  * @requires WScript.Shell
  * @requires Scripting.FileSystemObject
  */

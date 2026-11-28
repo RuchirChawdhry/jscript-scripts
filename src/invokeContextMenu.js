@@ -1,6 +1,6 @@
 /**
  * @file Invokes an enumerated context-menu verb by its zero-based Shell index.
- * @example cscript //nologo invokeContextMenu.js "C:\Windows" 0
+ * @example cscript //nologo src\invokeContextMenu.js "C:\Windows" 0
  * @requires Shell.Application
  * @requires helpers/xml.js
  * @requires helpers/shell.js

@@ -1,6 +1,6 @@
 /**
  * @file Lists named WScript.Shell special folders as XML.
- * @example cscript //nologo getSpecialFolders.js
+ * @example cscript //nologo src\getSpecialFolders.js
  * @requires WScript.Shell
  * @requires helpers/xml.js
  */

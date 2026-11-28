@@ -1,6 +1,6 @@
 /**
  * @file Returns the version resource of a file as XML.
- * @example cscript //nologo getFileVersion.js "C:\Windows\System32\kernel32.dll"
+ * @example cscript //nologo src\getFileVersion.js "C:\Windows\System32\kernel32.dll"
  * @requires Scripting.FileSystemObject
  * @requires helpers/xml.js
  */

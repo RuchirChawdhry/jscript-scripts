@@ -1,6 +1,6 @@
 /**
  * @file Reads DOS, COFF, PE optional headers and section records from an EXE or DLL.
- * @example cscript //nologo getPeHeader.js "C:\Windows\System32\kernel32.dll"
+ * @example cscript //nologo src\getPeHeader.js "C:\Windows\System32\kernel32.dll"
  * @requires ADODB.Stream
  * @requires Scripting.FileSystemObject
  * @requires helpers/xml.js

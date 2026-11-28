@@ -1,6 +1,6 @@
 /**
  * @file Shared XML assertions, test reports and subprocess execution.
- * @requires helpers/xml.js
+ * @requires src/helpers/xml.js
  * @requires WScript.Shell
  */
 
@@ -56,7 +56,7 @@ function finishReport(report) {
  */
 function runScript(name, args) {
     var shell = new ActiveXObject("WScript.Shell");
-    var command = '"' + WScript.FullName + '" //nologo //E:JScript "' + name + '"';
+    var command = '"' + WScript.FullName + '" //nologo //E:JScript "src\\' + name + '"';
     for (var i = 0; i < args.length; i++) command += ' "' + args[i] + '"';
     var child = shell.Exec(command);
     var output = child.StdOut.ReadAll();

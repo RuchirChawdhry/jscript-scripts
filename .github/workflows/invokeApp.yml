@@ -2,11 +2,11 @@ name: JScript application launcher test
 on:
   push:
     paths:
-      - 'invokeApp.js'
+      - 'src/invokeApp.js'
       - 'tests/invokeApp.test.js'
       - 'tests/invokeApp.test.wsf'
       - 'tests/report.js'
-      - 'helpers/xml.js'
+      - 'src/helpers/xml.js'
       - '.github/workflows/invokeApp.yml'
   workflow_dispatch:
 jobs:
