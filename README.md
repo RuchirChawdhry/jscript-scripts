@@ -13,6 +13,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getSpecialFolder.js` | `Desktop` |
 | `getSpecialFolders.js` | none |
 | `getHelpTopics.js` | `manual.chm` |
+| `newTextFile.js` | `report.txt "First line" "Second line"` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
 | `invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
@@ -40,6 +41,8 @@ cscript //nologo getHelpTopics.js manual.chm > topics.xml
 ```
 
 The script uses the installed HTML Help viewer (hh.exe -decompile) to extract CHM files into a temporary directory, then recursively lists HTML and HTM files. It also accepts already extracted directories. Output contains relative paths and optional page titles, not the original contents tree or keyword index. Titles use the system ANSI code page with common entity decoding; other encodings and named entities may not be decoded correctly. Legacy HLP files are unsupported. Temporary extraction files are removed. CI covers directory enumeration and XML output; actual CHM extraction requires a compatible HTML Help runtime.
+
+`newTextFile.js` creates or overwrites an ANSI text file. Each argument after the filename is written as a separate CRLF-terminated line; omit all line arguments for an empty file. Quote paths and lines containing spaces. Existing parent directories are required.
 
 ## Reusable XML helper
 

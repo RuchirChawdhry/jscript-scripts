@@ -99,6 +99,19 @@ try {
     check(report, "nested untitled topic", 1, xmlSelect(topics, "/helpTopics/items/item[path='nested/details.html' and not(title)]").length);
     check(report, "missing help file rejected", 1, runScript("getHelpTopics.js", [fso.BuildPath(dir, "missing.chm")]).code);
 
+    var textPath = fso.BuildPath(dir, "new text.txt");
+    invoke("newTextFile.js", [textPath, "RetroDevMCP", "Second line", "", "Fourth line"]);
+    var createdText = fso.OpenTextFile(textPath, 1);
+    check(report, "text file lines and CRLF", "RetroDevMCP\r\nSecond line\r\n\r\nFourth line\r\n", createdText.ReadAll());
+    createdText.Close();
+    invoke("newTextFile.js", [textPath, "Replacement"]);
+    createdText = fso.OpenTextFile(textPath, 1);
+    check(report, "text file overwrite", "Replacement\r\n", createdText.ReadAll());
+    createdText.Close();
+    invoke("newTextFile.js", [textPath]);
+    check(report, "empty text file", 0, fso.GetFile(textPath).Size);
+    check(report, "missing text file path rejected", 1, runScript("newTextFile.js", []).code);
+
     var link = fso.BuildPath(dir, "example.lnk");
     var target = shell.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\cmd.exe";
     invoke("newShortcut.js", [link, target, "/c exit 0"]);
