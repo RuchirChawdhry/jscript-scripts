@@ -13,7 +13,7 @@ static int fail(const char *operation) {
     fprintf(stderr, "%s: Win32 error %lu\n", operation, (unsigned long)error);
     return error == ERROR_SEM_TIMEOUT ? 2 : 1;
 }
-static int receive(const char *path, unsigned long count, unsigned long timeout) {
+static int receive(const char *path, unsigned long count, unsigned long timeout, int hold) {
     HANDLE slot;
     unsigned char bytes[MAX_MESSAGE];
     DWORD received, i;
@@ -23,6 +23,7 @@ static int receive(const char *path, unsigned long count, unsigned long timeout)
     if (slot == INVALID_HANDLE_VALUE) return fail("CreateMailslot");
     puts("READY");
     fflush(stdout);
+    if (hold) getchar();
     for (n = 0; n < count; ++n) {
         if (!ReadFile(slot, bytes, sizeof(bytes), &received, NULL)) {
             result = fail("ReadFile");
@@ -75,11 +76,11 @@ int main(int argc, char **argv) {
         if (!strchr("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-", argv[2][i]))
             return 1;
     memcpy(path + strlen(path), argv[2], length + 1);
-    if (argc == 5 && !strcmp(argv[1], "receive")) {
+    if (argc == 5 && (!strcmp(argv[1], "receive") || !strcmp(argv[1], "hold"))) {
         count = strtoul(argv[3], NULL, 10);
         timeout = strtoul(argv[4], NULL, 10);
         if (count < 1 || count > 100 || timeout < 1 || timeout > 60000) return 1;
-        return receive(path, count, timeout);
+        return receive(path, count, timeout, !strcmp(argv[1], "hold"));
     }
     if (argc == 4 && !strcmp(argv[1], "send")) return send_bytes(path, argv[3]);
     fprintf(stderr, "Usage: mailslot receive <name> <count> <timeoutMs> | send <name> <hex>\n");

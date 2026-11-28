@@ -6,6 +6,7 @@ on:
       - 'readMailslot.js'
       - 'native/**'
       - 'tests/*Mailslot*'
+      - 'tests/mailslotAccess*'
       - 'helpers/mailslot.js'
       - 'helpers/xml.js'
       - 'tests/report.js'
@@ -27,3 +28,7 @@ jobs:
       - name: Test real local mailslot delivery in both directions
         shell: cmd
         run: cscript //nologo tests\writeMailslot.test.wsf
+      - name: Probe stock JScript Win32 invocation and mailslot reading
+        if: always()
+        shell: cmd
+        run: cscript //nologo tests\mailslotAccess.test.wsf
