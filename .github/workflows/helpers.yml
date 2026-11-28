@@ -1,0 +1,21 @@
+name: JScript helper tests
+on:
+  push:
+    paths:
+      - '**.js'
+      - '**.wsf'
+      - 'tests/helpers.test.ps1'
+      - '.github/workflows/helpers.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: XML library
+        shell: cmd
+        run: cscript //nologo tests\xml.test.wsf
+      - name: Standalone scripts
+        shell: pwsh
+        run: ./tests/helpers.test.ps1

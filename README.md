@@ -1,2 +1,41 @@
 # jscript-scripts
-Yeah, that jscript
+
+Standalone Windows Script Host JScript utilities and reusable COM helpers. No Node.js, third-party packages or compiled code. Run with `cscript //nologo`.
+
+| Script | Example arguments |
+| --- | --- |
+| `Get-HWND.js` | none |
+| `Get-Xml.js` | `report.xml "/report/item"` |
+| `Get-ChildItem.js` | `C:\Windows` |
+| `Get-FileInfo.js` | `report.xml` |
+| `Get-RegistryValue.js` | `"HKCU\Software\Example\Value"` |
+| `Get-Environment.js` | `PROCESS` |
+| `Get-SpecialFolder.js` | `Desktop` |
+| `New-Shortcut.js` | `example.lnk C:\Windows\notepad.exe` |
+| `Invoke-Command.js` | `"cmd.exe /c exit 7"` |
+
+## Reusable XML helper
+
+Include `helpers/xml.js` in a Windows Script File (WSF) to share the functions without installing modules.
+
+```xml
+<job>
+  <script language="JScript" src="helpers/xml.js"/>
+  <script language="JScript"><![CDATA[
+    var doc = newXml("report");
+    var root = doc.documentElement;
+    xmlComment(doc, root, "Generated report");
+    xmlElement(doc, root, "item", "Hello & goodbye", {id: "1"});
+    WScript.Echo(doc.xml);
+    xmlSave(doc, "report.xml");
+  ]]></script>
+</job>
+```
+
+Run the WSF using `cscript //nologo example.wsf`.
+
+XML functions: `newXml`, `parseXml`, `loadXml`, `xmlElement`, `xmlComment`, `xmlSelect`, `xmlSave`. MSXML 3.0 supplies parsing, XPath, escaping and serialization.
+
+## Compatibility
+
+CI uses Windows Server 2022. Scripts use classic JScript syntax. XML requires MSXML 3.0; Windows 98 SE must have the necessary WSH and MSXML versions installed. Get-HWND enumerates Shell windows. Windows 98 execution has not been validated.
