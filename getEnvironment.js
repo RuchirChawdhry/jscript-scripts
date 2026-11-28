@@ -1,8 +1,30 @@
 /**
  * @file Lists environment variables as NAME=VALUE lines.
- * The optional scope is PROCESS (default), USER, SYSTEM or VOLATILE.
- * @example cscript //nologo getEnvironment.js PROCESS
  * @requires WScript.Shell
+ *
+ * Usage: cscript //nologo getEnvironment.js [scope]
+ *
+ * Scope (optional):
+ *   PROCESS  Current process environment (default).
+ *   USER     Persistent environment variables for the current user.
+ *   SYSTEM   System-wide environment variables.
+ *   VOLATILE Temporary environment variables for the current user.
+ *
+ * Windows 98 SE: use PROCESS; other scopes are not guaranteed to be supported.
+ *
+ * @example cscript //nologo getEnvironment.js
+ * @example cscript //nologo getEnvironment.js PROCESS
+ * @example cscript //nologo getEnvironment.js USER
+ * @example cscript //nologo getEnvironment.js SYSTEM
+ * @example cscript //nologo getEnvironment.js VOLATILE
+ *
+ * Save the process environment to a text file:
+ * @example cscript //nologo getEnvironment.js PROCESS > environment.txt
+ *
+ * Example output:
+ *   windir=C:\WINDOWS
+ *   TEMP=C:\WINDOWS\TEMP
+ *   PATH=C:\WINDOWS;C:\WINDOWS\COMMAND
  */
 
 var shell = new ActiveXObject("WScript.Shell");
