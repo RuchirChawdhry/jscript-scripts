@@ -5,7 +5,10 @@
  */
 
 var apps = {
-    notepad: '"%windir%\\notepad.exe"'
+    notepad: '"%windir%\\notepad.exe"',
+    calculator: "calc.exe",
+    paint: "mspaint.exe",
+    explorer: "explorer.exe"
 };
 
 if (WScript.Arguments.length !== 1) {

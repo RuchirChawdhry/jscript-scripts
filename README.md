@@ -13,7 +13,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getSpecialFolder.js` | `Desktop` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
-| `invokeApp.js` | `notepad` |
+| `invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
 | `getFileVersion.js` | `C:\Windows\System32\kernel32.dll` |
 | `getContextMenu.js` | `C:\Windows` |
 | `invokeContextMenu.js` | `C:\Windows 0` |
@@ -98,9 +98,12 @@ WScript.Echo(doc.xml);
 
 ```cmd
 cscript //nologo invokeApp.js notepad
+cscript //nologo invokeApp.js calculator
+cscript //nologo invokeApp.js paint
+cscript //nologo invokeApp.js explorer
 ```
 
-`invokeApp.js` launches the selected application asynchronously with `WScript.Shell.Run`. Add a lowercase application name and its executable command to the `apps` dispatch table to extend it. Only Notepad is currently registered. A successful exit indicates dispatch, not application completion. The Windows CI test checks that a new Notepad process appears and terminates only the observed test process.
+`invokeApp.js` launches the selected application asynchronously with `WScript.Shell.Run`. Add a lowercase application name and its executable command to the `apps` dispatch table to extend it. Notepad, Calculator, Paint and Explorer are registered. Only Notepad invocation is tested in CI. A successful exit indicates dispatch, not application completion. The Windows CI test checks that a new Notepad process appears and terminates only the observed test process.
 
 ## Shell and executable inspection
 
