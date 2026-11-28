@@ -11,6 +11,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getRegistryValue.js` | `"HKCU\Software\Example\Value"` |
 | `getEnvironment.js` | `PROCESS` |
 | `getSpecialFolder.js` | `Desktop` |
+| `getSpecialFolders.js` | none |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
 | `invokeApp.js` | `notepad`, `calculator`, `paint`, `explorer` |
@@ -26,6 +27,8 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
 `getChildItem.js` emits a `<directory>` XML document with a uniform `items/item` collection (name, type, absolute path, plus extension and size in bytes for files). It loads `helpers/xml.js` relative to its own location and does not recurse.
+
+`getSpecialFolders.js` lists all 16 documented WScript.Shell special folder names in `/specialFolders/items/item`. Each record has `name` and `available`; `path` is included when the API returns a nonempty path. Availability means the API resolved a path, not that the directory exists on disk. This is the WSH collection, not the full Shell namespace or modern Known Folder catalog.
 
 ## Reusable XML helper
 

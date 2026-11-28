@@ -75,6 +75,14 @@ try {
 
     check(report, "Desktop folder", shell.SpecialFolders("Desktop"), invoke("getSpecialFolder.js", ["Desktop"]));
 
+    var folders = parseXml(invoke("getSpecialFolders.js", []));
+    check(report, "special folder count", 16, xmlSelect(folders, "/specialFolders/items/item").length);
+    var desktop = folders.selectSingleNode("/specialFolders/items/item[name='Desktop']");
+    check(report, "Desktop available", "true", desktop.selectSingleNode("available").text);
+    check(report, "Desktop path in collection", shell.SpecialFolders("Desktop"), desktop.selectSingleNode("path").text);
+    check(report, "available folders have paths", 0, xmlSelect(folders, "/specialFolders/items/item[available='true' and not(path)]").length);
+    check(report, "unavailable folders omit paths", 0, xmlSelect(folders, "/specialFolders/items/item[available='false' and path]").length);
+
     var link = fso.BuildPath(dir, "example.lnk");
     var target = shell.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\cmd.exe";
     invoke("newShortcut.js", [link, target, "/c exit 0"]);
