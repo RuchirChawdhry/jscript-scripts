@@ -1,4 +1,4 @@
-// Usage: cscript //nologo Get-RegistryValue.js "HKCU\\Software\\Vendor\\Value"
+// Usage: cscript //nologo getRegistryValue.js "HKCU\\Software\\Vendor\\Value"
 var shell = new ActiveXObject("WScript.Shell");
 var value = shell.RegRead(WScript.Arguments.Item(0));
 if (typeof value === "unknown") {

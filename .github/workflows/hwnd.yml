@@ -13,6 +13,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Open Explorer and verify Get-HWND.js output
+      - name: Open Explorer and verify getHwnd.js output
         shell: cmd
-        run: cscript //nologo //E:JScript tests\Get-HWND.test.js
+        run: cscript //nologo //E:JScript tests\getHwnd.test.js

@@ -1,4 +1,4 @@
-// Usage: cscript //nologo Get-FileInfo.js file
+// Usage: cscript //nologo getFileInfo.js file
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var file = fso.GetFile(WScript.Arguments.Item(0));
 var doc = new ActiveXObject("MSXML2.DOMDocument.3.0");

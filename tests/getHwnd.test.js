@@ -1,8 +1,8 @@
-// Open a real Explorer window and verify that Get-HWND.js reports its handle.
+// Open a real Explorer window and verify that getHwnd.js reports its handle.
 var shell = new ActiveXObject("Shell.Application");
 var wsh = new ActiveXObject("WScript.Shell");
 var fso = new ActiveXObject("Scripting.FileSystemObject");
-var folder = fso.BuildPath(fso.GetSpecialFolder(2), "hwnd-" + fso.GetTempName());
+var folder = fso.GetAbsolutePathName("hwnd-test-fixture");
 fso.CreateFolder(folder);
 WScript.Echo("Opening Explorer: " + folder);
 shell.Explore(folder);
@@ -29,8 +29,8 @@ if (hwnd === null || !/^-?[1-9][0-9]*$/.test(hwnd)) {
 }
 
 WScript.Echo("Expected Explorer HWND: " + hwnd);
-WScript.Echo("Running Get-HWND.js:");
-var child = wsh.Exec('"' + WScript.FullName + '" //nologo //E:JScript Get-HWND.js');
+WScript.Echo("Running getHwnd.js:");
+var child = wsh.Exec('"' + WScript.FullName + '" //nologo //E:JScript getHwnd.js');
 var output = child.StdOut.ReadAll();
 var errors = child.StdErr.ReadAll();
 WScript.Echo(output);

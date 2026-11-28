@@ -1,4 +1,4 @@
-// Usage: cscript //nologo Get-ChildItem.js directory
+// Usage: cscript //nologo getChildItem.js directory
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var folder = fso.GetFolder(WScript.Arguments.Item(0));
 var folders = new Enumerator(folder.SubFolders);

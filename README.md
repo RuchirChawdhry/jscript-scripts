@@ -4,15 +4,17 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 
 | Script | Example arguments |
 | --- | --- |
-| `Get-HWND.js` | none |
-| `Get-Xml.js` | `report.xml "/report/item"` |
-| `Get-ChildItem.js` | `C:\Windows` |
-| `Get-FileInfo.js` | `report.xml` |
-| `Get-RegistryValue.js` | `"HKCU\Software\Example\Value"` |
-| `Get-Environment.js` | `PROCESS` |
-| `Get-SpecialFolder.js` | `Desktop` |
-| `New-Shortcut.js` | `example.lnk C:\Windows\notepad.exe` |
-| `Invoke-Command.js` | `"cmd.exe /c exit 7"` |
+| `getHwnd.js` | none |
+| `getXml.js` | `report.xml "/report/item"` |
+| `getChildItem.js` | `C:\Windows` |
+| `getFileInfo.js` | `report.xml` |
+| `getRegistryValue.js` | `"HKCU\Software\Example\Value"` |
+| `getEnvironment.js` | `PROCESS` |
+| `getSpecialFolder.js` | `Desktop` |
+| `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
+| `invokeCommand.js` | `"cmd.exe /c exit 7"` |
+
+Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
 ## Reusable XML helper
 

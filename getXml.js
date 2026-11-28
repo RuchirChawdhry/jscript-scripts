@@ -1,4 +1,4 @@
-// Usage: cscript //nologo Get-Xml.js file.xml [xpath]
+// Usage: cscript //nologo getXml.js file.xml [xpath]
 var doc = new ActiveXObject("MSXML2.DOMDocument.3.0");
 doc.async = false;
 doc.validateOnParse = false;
