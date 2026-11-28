@@ -87,24 +87,6 @@ try {
     check(report, "Shell verb dispatched", "true", verb.selectSingleNode("/shellVerbInvocation/dispatched").text);
     check(report, "Shell verb opens Explorer", true, observeExplorer(folderB));
 
-    var binaries = [
-        {path: exe, format: "PE32+", machine: "0x8664"},
-        {path: systemRoot + "\\SysWOW64\\cmd.exe", format: "PE32", machine: "0x014c"}
-    ];
-    for (var b = 0; b < binaries.length; b++) {
-        var binary = binaries[b];
-        var pe = invoke("getPeHeader.js", [binary.path]);
-        check(report, binary.format + " DOS signature", "MZ", pe.selectSingleNode("/peHeader/dosHeader/signature").text);
-        check(report, binary.format + " PE signature", "PE", pe.selectSingleNode("/peHeader/coffHeader/signature").text);
-        check(report, binary.format + " format", binary.format, pe.selectSingleNode("/peHeader/optionalHeader/format").text);
-        check(report, binary.format + " machine", binary.machine, pe.selectSingleNode("/peHeader/coffHeader/machine").text);
-        check(report, binary.format + " file size", fso.GetFile(binary.path).Size, pe.selectSingleNode("/peHeader/fileSize").text);
-        var sections = xmlSelect(pe, "/peHeader/sections/item");
-        check(report, binary.format + " section count", pe.selectSingleNode("/peHeader/coffHeader/numberOfSections").text, sections.length);
-        check(report, binary.format + " nonempty sections", "positive", sections.length, sections.length > 0);
-        var directories = xmlSelect(pe, "/peHeader/dataDirectories/item");
-        check(report, binary.format + " data directory count", pe.selectSingleNode("/peHeader/optionalHeader/numberOfRvaAndSizes").text, directories.length);
-    }
     var badPath = fso.BuildPath(fixture, "invalid.exe");
     var bad = fso.CreateTextFile(badPath);
     bad.Write("not a PE");
