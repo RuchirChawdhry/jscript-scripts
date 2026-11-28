@@ -1,0 +1,20 @@
+name: JScript application launcher test
+on:
+  push:
+    paths:
+      - 'invokeApp.js'
+      - 'tests/invokeApp.test.js'
+      - 'tests/invokeApp.test.wsf'
+      - 'tests/report.js'
+      - 'helpers/xml.js'
+      - '.github/workflows/invokeApp.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Launch Notepad and verify its process
+        shell: cmd
+        run: cscript //nologo tests\invokeApp.test.wsf

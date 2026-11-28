@@ -13,6 +13,7 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getSpecialFolder.js` | `Desktop` |
 | `newShortcut.js` | `example.lnk C:\Windows\notepad.exe` |
 | `invokeCommand.js` | `"cmd.exe /c exit 7"` |
+| `invokeApp.js` | `notepad` |
 | `getFileVersion.js` | `C:\Windows\System32\kernel32.dll` |
 | `getContextMenu.js` | `C:\Windows` |
 | `invokeContextMenu.js` | `C:\Windows 0` |
@@ -93,6 +94,14 @@ xmlArray(doc, doc.documentElement, "items", [
 WScript.Echo(doc.xml);
 ```
 
+## Application launcher
+
+```cmd
+cscript //nologo invokeApp.js notepad
+```
+
+`invokeApp.js` launches the selected application asynchronously with `WScript.Shell.Run`. Add a lowercase application name and its executable command to the `apps` dispatch table to extend it. Only Notepad is currently registered. A successful exit indicates dispatch, not application completion. The Windows CI test checks that a new Notepad process appears and terminates only the observed test process.
+
 ## Shell and executable inspection
 
 `getFileVersion.js` returns the native file version resource.
@@ -132,6 +141,7 @@ cscript //nologo tests\getHwnd.test.wsf
 cscript //nologo tests\xml.test.wsf
 cscript //nologo tests\helpers.test.wsf
 cscript //nologo tests\shellPe.test.wsf
+cscript //nologo tests\invokeApp.test.wsf
 ```
 
 The HWND suite opens Explorer, records its expected handle, lists the handles returned by `getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.
