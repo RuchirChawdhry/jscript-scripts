@@ -96,7 +96,3 @@ cscript //nologo tests\helpers.test.wsf
 ```
 
 The HWND suite opens Explorer, records its expected handle, lists the handles returned by `getHwnd.js`, and checks them using XPath. A failed assertion exits with code 1.
-
-## Compatibility
-
-CI uses Windows Server 2022. Scripts use classic JScript syntax. XML requires MSXML 3.0; Windows 98 SE must have the necessary WSH and MSXML versions installed. getHwnd.js enumerates Shell windows. Windows 98 execution has not been validated.
