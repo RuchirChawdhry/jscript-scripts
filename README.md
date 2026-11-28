@@ -16,6 +16,8 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
+`getChildItem.js` emits a `<directory>` XML document with `folder` and `file` elements (name, absolute path and file size in bytes). It loads `helpers/xml.js` relative to its own location and does not recurse.
+
 ## Reusable XML helper
 
 Include `helpers/xml.js` in a Windows Script File (WSF) to share the functions without installing modules.

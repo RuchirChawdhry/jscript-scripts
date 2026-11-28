@@ -38,8 +38,16 @@ try {
     var output = invoke("getXml.js", [file, "/root/item"]);
     check(report, "XPath output", "hello", parseXml(output).documentElement.text);
 
-    output = invoke("getChildItem.js", [dir]);
-    check(report, "directory contents", file, output, ("\n" + output.replace(/\r/g, "") + "\n").indexOf("\n" + file + "\n") !== -1);
+    var subdir = fso.CreateFolder(fso.BuildPath(dir, "A & B"));
+    var listing = parseXml(invoke("getChildItem.js", [dir]));
+    check(report, "directory path", dir, listing.documentElement.getAttribute("path"));
+    check(report, "file count", 1, xmlSelect(listing, "/directory/file").length);
+    check(report, "folder count", 1, xmlSelect(listing, "/directory/folder").length);
+    var listedFile = listing.selectSingleNode("/directory/file[@name='example.xml']");
+    check(report, "listed file path", file, listedFile.getAttribute("path"));
+    check(report, "listed file size", fso.GetFile(file).Size, listedFile.getAttribute("size"));
+    var listedFolder = listing.selectSingleNode("/directory/folder[@name='A & B']");
+    check(report, "listed folder path and XML escaping", subdir.Path, listedFolder.getAttribute("path"));
 
     var info = parseXml(invoke("getFileInfo.js", [file])).documentElement;
     check(report, "file name", "example.xml", info.getAttribute("name"));
