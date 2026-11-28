@@ -19,7 +19,8 @@ Standalone Windows Script Host JScript utilities and reusable COM helpers. No No
 | `getControlPanelItems.js` | none |
 | `invokeShellVerb.js` | `C:\Windows open` |
 | `getPeHeader.js` | `C:\Windows\System32\kernel32.dll` |
-| `writeMailslot.js` (experimental) | `retro "Hello"` |
+| `writeMailslot.js` | `retro "Hello"` |
+| `readMailslot.js` | `retro 3 10000` |
 
 Script filenames use lower camel case and the original WSH `.js` extension. Source comments use `//` or `/* ... */`.
 
@@ -102,9 +103,25 @@ WScript.Echo(doc.xml);
 
 All six scripts emit structured XML through the shared helper.
 
-## Mailslot experiment
+## Local mailslots
 
-`writeMailslot.js` attempts to write to an existing local mailslot using FSO. It does not create a receiver. The optional third argument selects FSO mode 8 (default) or 2. The dedicated test creates real mailslots, verifies each with a native positive control, then checks exact message delivery by JScript. The native receiver is only a test fixture. Run `cscript //nologo tests\\writeMailslot.test.wsf` on Windows.
+The writer is pure JScript using FSO append mode. The reader launches a small ANSI Win32 C backend that owns the slot handle. In an x86 Visual Studio developer command prompt, build it with:
+
+```cmd
+cl /nologo /O2 /MT /Fe:native\mailslot.exe /Fo:native\mailslot.obj native\mailslot.c
+```
+
+In separate console windows:
+
+```cmd
+cscript //nologo readMailslot.js retro 2 10000
+cscript //nologo writeMailslot.js retro "Hello"
+cscript //nologo writeMailslot.js retro "World"
+```
+
+The reader announces READY on stderr when the slot exists, then writes an XML document on stdout after the requested message count or a per-message timeout. Exit codes: 0 complete, 1 error, 2 timeout. Each item contains exact hexadecimal bytes, length and ASCII text when representable. The writer accepts local simple names and 1–4096 XML-safe ASCII characters, including piped stdin via --stdin; its XML acknowledgement reports bytes submitted, not remote delivery. Mailslots are one-way, local only in these utilities. The modern compiler build is for Windows Server CI, not a verified Windows 98 binary.
+
+Tests use real native peers in both directions, public CLI round trips and missing-slot/timeout checks.
 
 ## Tests
 

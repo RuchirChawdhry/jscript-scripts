@@ -1,10 +1,12 @@
-name: JScript mailslot experiment
+name: JScript mailslot tests
 on:
   push:
     paths:
       - 'writeMailslot.js'
+      - 'readMailslot.js'
+      - 'native/**'
       - 'tests/*Mailslot*'
-      - 'tests/mailslotReceiver.ps1'
+      - 'helpers/mailslot.js'
       - 'helpers/xml.js'
       - 'tests/report.js'
       - '.github/workflows/mailslot.yml'
@@ -15,6 +17,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Test local mailslot delivery
+      - name: Build native x86 mailslot backend
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          cmd.exe /c ('call "' + $vs + '\VC\Auxiliary\Build\vcvars32.bat" && cl /nologo /W4 /O2 /MT /Fe:native\mailslot.exe /Fo:native\mailslot.obj native\mailslot.c')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test real local mailslot delivery in both directions
         shell: cmd
         run: cscript //nologo tests\writeMailslot.test.wsf
